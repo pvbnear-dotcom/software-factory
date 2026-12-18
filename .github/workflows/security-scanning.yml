@@ -9,40 +9,44 @@ on:
     - cron: '0 9 * * 1'  # Toda segunda-feira às 9h UTC
 
 jobs:
-  codeql:
-    name: CodeQL Analysis
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+  # Nota: CodeQL e Dependency Review exigem GitHub Advanced Security (GHAS),
+  # que é pago para repositórios privados. Se você tiver GHAS habilitado,
+  # pode reativar esses jobs descomentando abaixo.
 
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
-        with:
-          languages: javascript
+  # codeql:
+  #   name: CodeQL Analysis
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     actions: read
+  #     contents: read
+  #     security-events: write
+  #   steps:
+  #     - name: Checkout repository
+  #       uses: actions/checkout@v4
+  #
+  #     - name: Initialize CodeQL
+  #       uses: github/codeql-action/init@v3
+  #       with:
+  #         languages: javascript
+  #
+  #     - name: Autobuild
+  #       uses: github/codeql-action/autobuild@v3
+  #
+  #     - name: Perform CodeQL Analysis
+  #       uses: github/codeql-action/analyze@v3
 
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
-
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
-
-  dependencies:
-    name: Dependency Review
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Dependency Review Action
-        uses: actions/dependency-review-action@v3
+  # dependencies:
+  #   name: Dependency Review
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout repository
+  #       uses: actions/checkout@v4
+  #
+  #     - name: Dependency Review Action
+  #       uses: actions/dependency-review-action@v3
 
   secrets:
-    name: Secret Scanning
+    name: Secret Scanning (TruffleHog)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
