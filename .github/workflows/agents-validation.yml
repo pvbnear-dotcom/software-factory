@@ -1,0 +1,86 @@
+name: Agents Validation
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Needed for turbo cache
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Agents
+        run: npm run agents:validate
+
+      - name: TypeScript Type Check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm run test
+
+  # Optional: Run validation on schedule
+  scheduled-validation:
+    name: Scheduled Validation
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate Agents
+        run: npm run agents:validate
+
+  # Optional: Check for stale agent configs
+  stale-check:
+    name: Check Stale Configs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check agent configs modified recently
+        run: |
+          # Alert if agent configs haven't been reviewed in 90 days
+          find packages/agent-* -name "agent.config.json" -mtime +90 -exec echo "⚠️ Stale config: {}" \;
+
+# Schedule: Run every Monday at 9 AM UTC
+on:
+  schedule:
+    - cron: '0 9 * * 1'

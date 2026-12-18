@@ -1,0 +1,642 @@
+# GitHub Actions CI/CD Pipeline - {{projectId}}
+
+**Projeto:** {{projectId}}
+**Plataforma:** {{platform}}
+**Estratégia de Deploy:** {{deploymentStrategy}}
+**Data:** {{timestamp}}
+**Versão:** 1.0.0
+
+---
+
+```yaml
+# .github/workflows/ci-cd.yml
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environment to deploy"
+        type: choice
+        options: [staging, production]
+        required: true
+      version:
+        description: "Version to deploy (tag or commit SHA)"
+        type: string
+        required: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+  NODE_VERSION: "20"
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+# ============================================
+# JOBS DE QUALIDADE (CI)
+# ============================================
+
+jobs:
+  # ---------- Lint & Typecheck ----------
+  lint-and-typecheck:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Para turbo cache
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Typecheck
+        run: npm run typecheck
+
+      - name: Run Format Check
+        run: npm run format -- --check
+
+  # ---------- Unit Tests ----------
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Unit Tests
+        run: npm run test:unit -- --coverage
+
+      - name: Upload Coverage
+        uses: codecov/codecov-action@v3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          flags: unit
+          fail_ci_if_error: true
+
+  # ---------- Integration Tests ----------
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports: [5432:5432]
+        options: >-
+          --health-cmd="pg_isready -U test -d test_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+      redis:
+        image: redis:7-alpine
+        ports: [6379:6379]
+        options: --health-cmd="redis-cli ping" --health-interval=10s --health-timeout=5s --health-retries=5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Database Migrations
+        run: npm run db:migrate
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/test_db
+
+      - name: Run Integration Tests
+        run: npm run test:integration
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/test_db
+          REDIS_URL: redis://localhost:6379
+
+  # ---------- Contract Tests (Consumer) ----------
+  contract-tests-consumer:
+    name: Contract Tests (Consumer)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Consumer Contract Tests
+        run: npm run test:contract:consumer
+
+      - name: Publish Pacts
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+        run: npm run pact:publish
+        env:
+          PACT_BROKER_URL: ${{ secrets.PACT_BROKER_URL }}
+          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF: ${{ github.ref }}
+
+  # ---------- Build ----------
+  build:
+    name: Build & Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: [lint-and-typecheck, unit-tests, integration-tests, contract-tests-consumer]
+    outputs:
+      image-tag: ${{ steps.meta.outputs.tags }}
+      image-digest: ${{ steps.build.outputs.digest }}
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and Push Docker Image
+        id: build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: true
+          sbom: true
+
+      - name: Sign Image (Cosign)
+        if: github.event_name != 'pull_request'
+        uses: sigstore/cosign-installer@v3
+        with:
+          cosign-release: "v2.2.0"
+      - run: cosign sign --yes ${{ steps.meta.outputs.tags }}
+
+  # ---------- Security Scans ----------
+  security-scan:
+    name: Security Scans
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [build]
+    if: ${{ env.securityScans == 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ needs.build.outputs.image-tag }}
+          format: "sarif"
+          output: "trivy-results.sarif"
+          severity: "CRITICAL,HIGH"
+
+      - name: Upload Trivy Results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: "trivy-results.sarif"
+
+      - name: Run Snyk Security Scan
+        uses: snyk/actions/node@master
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      - name: Check for Secrets (TruffleHog)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: main
+          head: HEAD
+
+  # ============================================
+  # JOBS DE DEPLOY (CD)
+  # ============================================
+
+  # ---------- Deploy Staging ----------
+  deploy-staging:
+    name: Deploy Staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [build, security-scan]
+    if: github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: staging
+      url: https://staging.${{ github.event.repository.name }}.example.com
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_STAGING_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Pull Image
+        run: |
+          docker pull ${{ needs.build.outputs.image-tag }}
+          docker tag ${{ needs.build.outputs.image-tag }} ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:staging
+          docker push ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:staging
+
+      - name: Deploy to EKS (Staging)
+        run: |
+          aws eks update-kubeconfig --name ${{ secrets.EKS_STAGING_CLUSTER }} --region ${{ secrets.AWS_REGION }}
+          kubectl set image deployment/${{ github.event.repository.name }} ${{ github.event.repository.name }}=${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:staging -n staging
+          kubectl rollout status deployment/${{ github.event.repository.name }} -n staging --timeout=300s
+
+      - name: Run Smoke Tests
+        run: |
+          sleep 30  # Wait for pods to be ready
+          curl -f https://staging.${{ github.event.repository.name }}.example.com/health || exit 1
+
+      - name: Notify Slack
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: "#deployments"
+          text: "Staging deploy ${{ job.status }} for ${{ github.repository }}"
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ---------- Deploy Production (Canary) ----------
+  deploy-production:
+    name: Deploy Production (Canary)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [build, security-scan]
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    environment:
+      name: production
+      url: https://${{ github.event.repository.name }}.example.com
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_PROD_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Pull and Tag Image
+        run: |
+          docker pull ${{ needs.build.outputs.image-tag }}
+          docker tag ${{ needs.build.outputs.image-tag }} ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker push ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+      - name: Canary Deploy 10%
+        run: |
+          aws eks update-kubeconfig --name ${{ secrets.EKS_PROD_CLUSTER }} --region ${{ secrets.AWS_REGION }}
+          
+          # Create canary deployment (10% traffic)
+          kubectl apply -f - <<EOF
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: ${{ github.event.repository.name }}-canary
+            namespace: production
+          spec:
+            replicas: 1
+            selector:
+              matchLabels:
+                app: ${{ github.event.repository.name }}
+                version: canary
+            template:
+              metadata:
+                labels:
+                  app: ${{ github.event.repository.name }}
+                  version: canary
+              spec:
+                containers:
+                - name: app
+                  image: ${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+                  ports:
+                  - containerPort: 3000
+                  envFrom:
+                  - secretRef:
+                      name: ${{ github.event.repository.name }}-secrets
+          EOF
+
+          # Update service to route 10% to canary
+          kubectl patch service ${{ github.event.repository.name }} -n production -p '{"spec":{"selector":{"app":"'${{ github.event.repository.name }}'"}}}'
+          
+          # Wait and verify
+          sleep 60
+          CANARY_ERROR_RATE=$(curl -s https://${{ github.event.repository.name }}.example.com/metrics | grep http_requests_total | grep 'version="canary"' | awk '{print $2}')
+          if (( $(echo "$CANARY_ERROR_RATE > 0.01" | bc -l) )); then
+            echo "Canary error rate too high: $CANARY_ERROR_RATE"
+            exit 1
+          fi
+
+      - name: Canary Deploy 50%
+        run: |
+          # Scale canary to 50% of replicas
+          kubectl scale deployment ${{ github.event.repository.name }}-canary --replicas=3 -n production
+          kubectl scale deployment ${{ github.event.repository.name }} --replicas=3 -n production
+          
+          sleep 120
+          CANARY_ERROR_RATE=$(curl -s https://${{ github.event.repository.name }}.example.com/metrics | grep http_requests_total | grep 'version="canary"' | awk '{print $2}')
+          if (( $(echo "$CANARY_ERROR_RATE > 0.005" | bc -l) )); then
+            echo "Canary error rate too high at 50%: $CANARY_ERROR_RATE"
+            # Rollback
+            kubectl scale deployment ${{ github.event.repository.name }}-canary --replicas=0 -n production
+            kubectl scale deployment ${{ github.event.repository.name }} --replicas=6 -n production
+            exit 1
+          fi
+
+      - name: Full Deploy 100%
+        run: |
+          # Promote canary to stable
+          kubectl set image deployment/${{ github.event.repository.name }} ${{ github.event.repository.name }}=${{ steps.login-ecr.outputs.registry }}/${{ env.IMAGE_NAME }}:${{ github.sha }} -n production
+          kubectl rollout status deployment/${{ github.event.repository.name }} -n production --timeout=300s
+          
+          # Remove canary
+          kubectl delete deployment ${{ github.event.repository.name }}-canary -n production --ignore-not-found=true
+
+      - name: Post-Deploy Verification
+        run: |
+          # Run critical path E2E tests against production
+          npx playwright test --project=chromium --grep "@production-smoke"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          generate_release_notes: true
+
+      - name: Notify Slack
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: "#deployments"
+          text: "Production deploy ${{ job.status }} for ${{ github.repository }}@${{ github.sha }}"
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # ---------- Rollback (Manual) ----------
+  rollback:
+    name: Rollback Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: github.event_name == 'workflow_dispatch'
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_PROD_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Rollback to Previous Version
+        run: |
+          aws eks update-kubeconfig --name ${{ secrets.EKS_PROD_CLUSTER }} --region ${{ secrets.AWS_REGION }}
+          
+          # Get previous rollout revision
+          PREVIOUS_REVISION=$(kubectl rollout history deployment/${{ github.event.repository.name }} -n production --revision=0 | tail -2 | head -1 | awk '{print $1}')
+          
+          if [ -z "$PREVIOUS_REVISION" ]; then
+            echo "No previous revision found"
+            exit 1
+          fi
+          
+          kubectl rollout undo deployment/${{ github.event.repository.name }} -n production --to-revision=$PREVIOUS_REVISION
+          kubectl rollout status deployment/${{ github.event.repository.name }} -n production --timeout=300s
+
+      - name: Notify Slack
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          channel: "#deployments"
+          text: "Production ROLLBACK ${{ job.status }} for ${{ github.repository }}"
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+# ============================================
+# CONDICIONAIS E VARIÁVEIS
+# ============================================
+
+# Habilitar security scans
+env:
+  securityScans: "${{ vars.ENABLE_SECURITY_SCANS || 'true' }}"
+
+# Secrets necessários (configure no GitHub Settings > Secrets)
+# - CODECOV_TOKEN
+# - PACT_BROKER_URL
+# - PACT_BROKER_TOKEN
+# - AWS_STAGING_ROLE_ARN
+# - AWS_PROD_ROLE_ARN
+# - AWS_REGION
+# - EKS_STAGING_CLUSTER
+# - EKS_PROD_CLUSTER
+# - SNYK_TOKEN
+# - SLACK_WEBHOOK_URL
+# - TURBO_TOKEN
+# - TURBO_TEAM
+# - CHROMATIC_PROJECT_TOKEN (para visual tests)
+```
+
+---
+
+## Configuração por Ambiente
+
+### Staging
+- **Trigger:** Push para `develop`
+- **Cluster:** EKS Staging (menor instância)
+- **DB:** RDS Staging (snapshot diário)
+- **Secrets:** AWS Secrets Manager (staging/*)
+- **URL:** `https://staging.{app}.example.com`
+
+### Production
+- **Trigger:** Push para `main` ou Tag `v*`
+- **Cluster:** EKS Production (multi-AZ, maiores instâncias)
+- **DB:** RDS Production (multi-AZ, backup contínuo, PITR)
+- **Secrets:** AWS Secrets Manager (production/*)
+- **URL:** `https://{app}.example.com`
+- **Strategy:** Canary (10% → 50% → 100%)
+- **Approval:** Manual para 100% (ou auto após 50% estável 30min)
+
+---
+
+## Rollback Automático
+
+### Triggers
+| Condição | Ação |
+|----------|------|
+| Error rate > 1% (5 min) | Rollback imediato |
+| Latency P99 > 2x baseline (5 min) | Rollback imediato |
+| Health check failure > 3 consecutive | Rollback imediato |
+| Business metric drop > 10% | Alert + manual decision |
+
+### Implementação
+```yaml
+# ArgoCD Rollout / Flagger para rollback automático avançado
+# Ou script no workflow:
+- name: Auto Rollback Check
+  run: |
+    ERROR_RATE=$(curl -s $PROMETHEUS_URL/api/v1/query?query=rate(http_requests_total{status=~"5.."}[5m]) | jq -r '.data.result[0].value[1]')
+    if (( $(echo "$ERROR_RATE > 0.01" | bc -l) )); then
+      echo "::error::Error rate $ERROR_RATE exceeds threshold, triggering rollback"
+      gh workflow run rollback.yml -f environment=production
+    fi
+```
+
+---
+
+## Métricas e Observabilidade no Pipeline
+
+### Build Metrics
+- Build time (target: < 10 min)
+- Test execution time (unit < 2min, integration < 5min, e2e < 10min)
+- Cache hit rate (target: > 80%)
+- Bundle size (alert se > 500KB gzipped)
+
+### Deploy Metrics
+- Deploy frequency (target: multiple/day)
+- Lead time (commit → production < 1h)
+- Change failure rate (target: < 15%)
+- MTTR (target: < 30 min)
+
+### Dashboards (Grafana)
+```promql
+# Deploy frequency
+rate(github_workflow_job_completed{job="deploy-production",status="success"}[1d])
+
+# Lead time
+histogram_quantile(0.95, rate(github_workflow_run_duration_seconds_bucket{workflow="ci-cd"}[5m]))
+
+# Change failure rate
+rate(github_workflow_job_completed{job="deploy-production",status="failure"}[7d]) / 
+rate(github_workflow_job_completed{job="deploy-production"}[7d])
+```
+
+---
+
+## Checklist de Pronto para Produção
+
+### Pré-Deploy
+- [ ] Todos CI checks passing
+- [ ] Security scans clean (0 CRITICAL/HIGH)
+- [ ] Dependency licenses approved
+- [ ] Database migrations reviewed + tested
+- [ ] Feature flags configuradas
+- [ ] Runbook de rollback atualizado
+- [ ] Stakeholders notificados
+
+### Pós-Deploy
+- [ ] Smoke tests passing
+- [ ] Health checks green
+- [ ] Error rates normal
+- [ ] Latency normal
+- [ ] Business metrics normal
+- [ ] Logs sem erros inesperados
+- [ ] Monitoring alerts silenciosos
+
+---
+
+*Pipeline CI/CD gerado automaticamente pelo Tech Lead Agent da Software Factory*
+*Adaptar para GitLab CI, Azure DevOps, Jenkins conforme necessário*
