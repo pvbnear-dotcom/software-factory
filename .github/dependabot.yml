@@ -1,0 +1,43 @@
+# Dependabot config - Atualizações automáticas de dependências
+
+version: 2
+updates:
+
+  # Dependências do Node.js (npm)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "pvbnear-dotcom"
+    labels:
+      - "dependencies"
+      - "automated"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps)"
+      include: "scope"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "pvbnear-dotcom"
+    labels:
+      - "dependencies"
+      - "automated"
+      - "ci"
+
+  # Ignorar dependências específicas (adicione se necessário)
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   ignore:
+  #     - dependency-name: "some-package"
+  #       update-types: ["version-update:semver-major"]

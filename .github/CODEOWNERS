@@ -1,0 +1,23 @@
+# CODEOWNERS - Código de proprietários do repositório Software Factory
+
+# Regras globais - quem deve revisar todas as mudanças
+* @pvbnear-dotcom
+
+# Núcleo compartilhado dos agentes
+/packages/agents-core/ @pvbnear-dotcom
+
+# Agente UX Designer
+/packages/agent-ux-designer/ @pvbnear-dotcom
+
+# Agente Tech Lead
+/packages/agent-tech-lead/ @pvbnear-dotcom
+
+# Scripts de validação
+/scripts/ @pvbnear-dotcom
+
+# Documentação da factory
+/agents.md @pvbnear-dotcom
+/README.md @pvbnear-dotcom
+
+# Workflows CI/CD
+/.github/workflows/ @pvbnear-dotcom
