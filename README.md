@@ -134,21 +134,109 @@ opencode run agents:validate
 opencode agents list
 ```
 
-### Criando um Novo Projeto
+### Criando um Novo Projeto a partir desta Factory
+
+Esta factory serve como **template base** para todos os seus projetos. Siga os passos abaixo para iniciar um novo projeto:
+
+#### 1. Clone este repositório
 
 ```bash
-# 1. Copie esta factory para novo projeto
+git clone https://github.com/pvbnear-dotcom/software-factory.git meu-novo-projeto
+cd meu-novo-projeto
+```
+
+#### 2. Remova o remoto antigo (opcional)
+
+Se você quiser criar um repositório novo e independente:
+
+```bash
+git remote remove origin
+```
+
+Depois, crie um novo repositório no GitHub e aponte:
+
+```bash
+git remote add origin https://github.com/seu-usuario/meu-novo-projeto.git
+git push -u origin main
+```
+
+#### 3. Instale dependências
+
+```bash
+npm install
+```
+
+#### 4. Ajuste para o seu projeto
+
+Edite os arquivos abaixo com as informações do seu novo projeto:
+
+| Arquivo | O que ajustar |
+|---------|---------------|
+| `package.json` | `name`, `description`, `version` |
+| `README.md` | Nome e descrição do projeto |
+| `agents.md` | Nome do projeto, contexto específico |
+
+#### 5. Comece a usar os agentes
+
+```bash
+# Valide que tudo está funcionando
+npm run agents:validate
+
+# UX Designer - pesquisa, wireframes, design system
+opencode run agent-ux-designer "Faça pesquisa de usuário para meu novo app"
+
+# Tech Lead - arquitetura, stack, ADRs
+opencode run agent-tech-lead "Defina a arquitetura e stack tecnológica"
+
+# Execute o build
+npm run build
+```
+
+#### 6. Fluxo típico de um novo projeto
+
+```
+1. UX Designer cria:
+   - user-personas.json
+   - wireframes/
+   - design-system-spec.md
+   - design-tokens.json
+   - user-flow.md
+   │
+   ▼
+2. Tech Lead cria:
+   - architecture-overview.md
+   - ADRs (arquitetura/decisões)
+   - tech-spec.md
+   - coding-standards.md
+   - testing-strategy.md
+   - ci-cd-pipeline.yaml
+   │
+   ▼
+3. Você desenvolve seguindo as especificações
+   │
+   ▼
+4. (Futuro) Adicione agentes QA, DevOps, Security, etc.
+```
+
+---
+
+### Fluxo Alternativo: Copiar e Colar
+
+Se preferir não clonar via git:
+
+```bash
+# Copie a pasta da factory
 cp -r software-factory meu-novo-projeto
 cd meu-novo-projeto
 
-# 2. Inicialize git
+# Inicialize um novo git
 git init
 git add .
 git commit -m "chore: initial commit from software-factory"
 
-# 3. Comece a usar agentes
-opencode run agent-ux-designer "Pesquisa de usuário para app de delivery"
-opencode run agent-tech-lead "Arquitetura para microserviços de pagamentos"
+# Crie um novo repositório no GitHub e aponte o origin
+git remote add origin https://github.com/seu-usuario/meu-novo-projeto.git
+git push -u origin main
 ```
 
 ## 📦 Comandos Disponíveis
