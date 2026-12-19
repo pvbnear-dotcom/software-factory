@@ -204,6 +204,7 @@ export class CompetenceValidator {
           type: action.type,
           domain: action.domain,
           purpose: action.purpose,
+          topic: action.topic,
           input: action.input,
         },
         context: {

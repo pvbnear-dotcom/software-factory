@@ -16,6 +16,7 @@ import {
   ProjectPhase,
   Domain,
   Action,
+  AgentConfig,
 } from "../types";
 
 /**
@@ -30,7 +31,7 @@ export interface IAgent {
   /**
    * Inicializa o agente com configuração
    */
-  initialize(config: AgentConfig): Promise<void>;
+  initialize(config: AgentRuntimeConfig): Promise<void>;
 
   /**
    * Executa uma tarefa solicitada
@@ -59,9 +60,9 @@ export interface IAgent {
 }
 
 /**
- * Configuração runtime do agente
+ * Configuração runtime do agente (para initialize)
  */
-export interface AgentConfig {
+export interface AgentRuntimeConfig {
   agentId: AgentId;
   projectId: string;
   workingDirectory: string;

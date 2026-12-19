@@ -37,7 +37,8 @@ export {
 // Interfaces de comunicação (re-exportar apenas interfaces, não tipos duplicados)
 export type {
   IAgent,
-  AgentConfig as IAgentConfig,
+  AgentRuntimeConfig as IAgentConfig,
+  AgentRuntimeConfig,
   ModelConfig,
   ToolConfig,
   IDeliverableStore,
