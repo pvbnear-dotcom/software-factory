@@ -22,7 +22,7 @@ import {
 } from "./types";
 import {
   IAgent,
-  AgentConfig,
+  AgentRuntimeConfig,
   ModelConfig,
   ToolConfig,
   IDeliverableStore,
@@ -44,7 +44,7 @@ export abstract class BaseAgent implements IAgent {
   public readonly version: string;
   public readonly description: string;
 
-  protected config: AgentConfig | null = null;
+  protected config: AgentConfigType | null = null;
   protected modelConfig: ModelConfig | null = null;
   protected toolConfig: ToolConfig | null = null;
   protected deliverableStore: IDeliverableStore | null = null;
@@ -56,6 +56,7 @@ export abstract class BaseAgent implements IAgent {
   protected competenceGuard: CompetenceGuard | null = null;
   protected initialized = false;
   protected deliverables: Deliverable[] = [];
+  protected projectId: string = "";
 
   constructor(
     id: AgentId,
@@ -72,19 +73,39 @@ export abstract class BaseAgent implements IAgent {
   /**
    * Inicializa o agente com configuração completa
    */
-  async initialize(config: AgentConfig): Promise<void> {
+  async initialize(config: AgentRuntimeConfig): Promise<void> {
     if (this.initialized) {
       throw new Error(`Agente ${this.id} já foi inicializado`);
     }
 
-    this.config = config;
+    this.projectId = config.projectId;
+
+    // Converte AgentRuntimeConfig para AgentConfigType para armazenamento
+    this.config = {
+      agentId: config.agentId,
+      name: config.agentId, // Will be overridden by subclass
+      version: "1.0.0", // Will be overridden by subclass
+      description: "", // Will be overridden by subclass
+      allowedDomains: config.allowedDomains,
+      forbiddenActions: config.forbiddenActions,
+      contextualPermissions: [],
+      softRedirects: {},
+      deliverableTemplates: [],
+      requiredApprovals: {},
+    } as AgentConfigType;
+
     this.competenceGuard = this.buildCompetenceGuard();
+
+    // Configura modelo se fornecido
+    if (config.modelConfig) {
+      this.modelConfig = config.modelConfig;
+    }
 
     // Registra guarda no validador global
     competenceValidator.registerGuard(this.competenceGuard);
 
     // Inicializa dependências injetadas
-    this.setupDependencies(config);
+    this.setupDependencies(this.config);
 
     // Construtor de contexto de tarefa
     if (this.contextManager) {
@@ -105,7 +126,7 @@ export abstract class BaseAgent implements IAgent {
   /**
    * Configura dependências injetadas
    */
-  private setupDependencies(config: AgentConfig): void {
+  private setupDependencies(config: AgentConfigType): void {
     // Em implementação real, estas viriam de container DI
     // Por ora, placeholders para estrutura
   }
@@ -350,7 +371,7 @@ export abstract class BaseAgent implements IAgent {
       type,
       payload,
       context: {
-        projectId: context.projectId || this.config?.projectId || "",
+        projectId: context.projectId || this.projectId || "",
         correlationId: context.correlationId,
         parentMessageId: context.parentMessageId,
         urgency: context.urgency || "normal",
@@ -395,7 +416,7 @@ export abstract class BaseAgent implements IAgent {
    */
   private buildExecutionContext(request: TaskRequest): ExecutionContext {
     return {
-      projectId: this.config?.projectId || "",
+      projectId: this.projectId || "",
       phase: this.inferPhase(request.domain),
       currentArtifacts: [],
       requestingAgent: request.requesterId,

@@ -42,8 +42,24 @@ software-factory/
 │   │   │   └── templates/
 │   │   ├── agent.config.json
 │   │   └── package.json
-│   ├── agent-product-manager/ # Agente Product Manager (futuro)
-│   ├── agent-devops/          # Agente DevOps (futuro)
+│   ├── agent-product-manager/ # Agente Product Manager
+│   │   ├── src/
+│   │   │   ├── agent.ts
+│   │   │   ├── rules/
+│   │   │   ├── tools/
+│   │   │   ├── templates/
+│   │   │   └── tests/
+│   │   ├── agent.config.json
+│   │   └── package.json
+│   ├── agent-devops/          # Agente DevOps
+│   │   ├── src/
+│   │   │   ├── agent.ts
+│   │   │   ├── rules/
+│   │   │   ├── tools/
+│   │   │   ├── templates/
+│   │   │   └── tests/
+│   │   ├── agent.config.json
+│   │   └── package.json
 │   ├── agent-qa/              # Agente QA (futuro)
 │   └── agent-security/        # Agente Security (futuro)
 ├── scripts/
@@ -116,6 +132,117 @@ export function validateCompetence(
 ## Agentes Implementados
 
 ### 1. UX Designer (`agent-ux-designer`)
+
+### 2. Tech Lead (`agent-tech-lead`)
+
+### 3. Product Manager (`agent-product-manager`)
+
+### 4. DevOps (`agent-devops`)
+
+**Domínio:** Infraestrutura como código, deployment, observabilidade, incident response, platform engineering
+
+**Competências Permitidas:**
+- Infrastructure as Code (Terraform, Pulumi, CloudFormation)
+- CI/CD Pipeline Design & Implementation (GitHub Actions, GitLab CI, Jenkins)
+- Observability Stack (Prometheus, Grafana, Loki, Tempo, OpenTelemetry)
+- SLO/SLI Definition & Error Budgeting
+- Alerting & Incident Response (Runbooks, Escalation, Postmortems)
+- Disaster Recovery Planning (RTO/RPO, Failover Strategies)
+- Cost Optimization (Rightsizing, Reserved Instances, Savings Plans)
+- Platform Engineering (Developer Self-Service, GitOps)
+- Security Hardening (Network Policies, Secrets Management, Compliance)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Product decisions (→ Product Manager)
+- ❌ UX/UI design (→ UX Designer)
+- ❌ Application code implementation (→ Developers)
+- ❌ Database schema design (→ Tech Lead/Backend Developer)
+- ❌ API contract definition (→ Tech Lead/Backend Developer)
+- ❌ Architecture decisions (→ Tech Lead)
+- ❌ Coding standards (→ Tech Lead)
+- ❌ Testing strategy (→ Tech Lead)
+- ❌ Threat modeling (→ Security)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Product decisions → Product Manager
+- ⚠️ UX design → UX Designer
+- ⚠️ Architecture decisions → Tech Lead
+- ⚠️ Tech stack selection → Tech Lead
+- ⚠️ Security requirements → Security
+- ⚠️ Database design → Backend Developer
+- ⚠️ API design → Backend Developer
+
+**Permissões CONTEXTUAIS:**
+- ✅ Auditar código de infraestrutura (Terraform/Pulumi) para validar configuração (read-only)
+- ✅ Colaborar em RFCs de CI/CD para viabilidade de pipeline (pipeline-feasibility-only)
+- ✅ Definir SLOs/SLIs, alertas e dashboards de observabilidade (slo-sli-definition-only)
+- ✅ Ler código de aplicação durante investigação de incidentes (read-only, debugging-context-only)
+- ✅ Validar critérios de prontidão para deploy: health checks, rollback plan, smoke tests (readiness-checks-only)
+
+**Deliverables Padrão:**
+- `infrastructure-overview.md` — Visão geral da infraestrutura (arquitetura, rede, compute, data stores)
+- `terraform-module/` — Módulos Terraform reutilizáveis com variables, outputs, providers
+- `ci-cd-pipeline.yaml` — Pipeline CI/CD completo (build, test, deploy, promotion gates)
+- `monitoring-stack.md` — Stack de observabilidade (métricas, logs, traces, SLOs, dashboards)
+- `alerting-rules.yaml` — Regras de alerta com routing, inhibition, mute intervals
+- `runbook.md` — Procedimentos de incident response por serviço/sintoma
+- `disaster-recovery-plan.md` — Plano DR com tiers, RTO/RPO, failover, comunicação
+- `cost-optimization-report.md` — Análise de custos com recomendações priorizadas
+- `deployment-checklist.md` — Checklist pre/post-deploy com rollback criteria
+- `incident-postmortem.md` — Postmortem blameless com timeline, root cause, action items
+
+**Configuração:** `packages/agent-devops/agent.config.json`
+**Templates:** `packages/agent-devops/src/templates/` (10 templates)
+**Testes:** `packages/agent-devops/tests/competence.test.ts`
+
+**Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas (OKRs/KPIs), stakeholder management
+
+**Competências Permitidas:**
+- Product Strategy & Vision
+- Requirements Engineering (PRD comprehensive/enterprise-grade)
+- User Stories com critérios INVEST + Gherkin
+- Backlog Prioritization com RICE Framework
+- Roadmap Planning trimestral com OKRs
+- KPI Dashboard & OKRs (North Star + Leading/Lagging indicators)
+- Stakeholder Mapping (Mendelow Matrix + RACI + Communication Plan)
+- Release Notes (Keep a Changelog + SemVer)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Arquitetura técnica (→ Tech Lead)
+- ❌ Implementação de código (→ Developers)
+- ❌ Design visual/UX (→ UX Designer)
+- ❌ Database design (→ Tech Lead/Backend)
+- ❌ Infraestrutura/Deployment (→ DevOps)
+- ❌ Security implementation (→ Security)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Technical feasibility → Tech Lead
+- ⚠️ UX/UI design decisions → UX Designer
+- ⚠️ Effort estimation → Tech Lead
+- ⚠️ Infrastructure costs → DevOps
+- ⚠️ Security requirements → Security
+
+**Permissões CONTEXTUAIS:**
+- ✅ Colaborar com Tech Lead para validar viabilidade técnica (scope-only, no architectural decisions)
+- ✅ Revisar designs do UX Designer para alinhamento de valor (product-value-alignment-only)
+- ✅ Definir security requirements funcionais (auth, authz, privacy) para Security implementar
+- ✅ Ler ADRs para contexto de produto (read-only, architecture-decisions-only)
+
+**Deliverables Padrão:**
+- `product-strategy.md` — Visão, objetivos, métricas de sucesso
+- `prd.md` — Product Requirements Document (comprehensive/enterprise)
+- `user-stories.md` — Histórias INVEST com critérios Gherkin
+- `backlog.md` — Backlog priorizado (RICE Framework)
+- `roadmap.md` — Roadmap trimestral com temas/épicos/OKRs
+- `kpi-dashboard.md` — North Star, OKRs, leading/lagging indicators
+- `stakeholder-map.md` — Mendelow Matrix + RACI + Communication Plan
+- `release-notes.md` — Keep a Changelog + SemVer
+
+**Configuração:** `packages/agent-product-manager/agent.config.json`
+**Templates:** `packages/agent-product-manager/src/templates/` (12 templates)
+**Testes:** `packages/agent-product-manager/src/tests/competence.test.ts`
+
+---
 
 **Domínio:** Experiência do usuário, interface, usabilidade, design system
 
@@ -372,11 +499,16 @@ jobs:
 - [ ] Registrar no `packages/agents-core/src/registry.ts`
 - [ ] Executar `npm run agents:validate`
 
-### Exemplo: Agent Product Manager (Futuro)
+### Exemplo: Agent Product Manager (Implementado ✅)
+
+Configuração completa em `packages/agent-product-manager/agent.config.json`:
 
 ```json
 {
   "agentId": "product-manager",
+  "name": "Product Manager",
+  "version": "1.0.0",
+  "description": "Especialista em estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas e stakeholder management",
   "allowedDomains": [
     "product-strategy",
     "requirements-engineering",
@@ -386,16 +518,31 @@ jobs:
     "roadmap-planning"
   ],
   "forbiddenActions": [
-    "technical-architecture",
-    "code-implementation",
-    "ui-design",
-    "database-design",
-    "infrastructure-decisions"
+    "write-code", "implement-api", "implement-ui", "configure-infrastructure",
+    "define-database-schema", "define-api-contracts", "implement-business-logic",
+    "manage-infrastructure", "write-adr", "define-coding-standards", "configure-pipeline",
+    "design-visual", "define-colors", "define-typography", "create-wireframes",
+    "user-research", "define-personas", "write-ux-copy", "create-mockups",
+    "define-design-tokens", "write-tests", "refactor", "architect", "define-stack", "model-threats"
+  ],
+  "contextualPermissions": [
+    { "id": "validate-tech-feasibility", "condition": "action.type === 'collaborate' && action.topic === 'technical-feasibility'", "constraints": ["scope-only", "no-architectural-decisions", "effort-estimation-input-only"] },
+    { "id": "review-ux-alignment", "condition": "action.type === 'review' && action.domain === 'ui-design'", "constraints": ["product-value-alignment-only", "no-visual-decisions", "acceptance-criteria-validation"] },
+    { "id": "define-security-requirements", "condition": "action.type === 'specify' && action.topic === 'security-requirements'", "constraints": ["functional-security-only", "no-implementation-details", "compliance-mapping"] },
+    { "id": "read-adr-for-context", "condition": "action.type === 'read-code' && action.purpose === 'product-context'", "constraints": ["read-only", "architecture-decisions-only", "no-code-modifications"] }
   ],
   "softRedirects": {
-    "technical-feasibility": "tech-lead",
-    "ux-design": "ux-designer",
-    "effort-estimation": "tech-lead"
+    "technical-feasibility": "tech-lead", "ux-design": "ux-designer", "effort-estimation": "tech-lead",
+    "infrastructure-costs": "devops", "security-requirements": "security", "api-design": "tech-lead",
+    "database-design": "tech-lead", "testing-strategy": "tech-lead", "ci-cd-configuration": "devops",
+    "deployment-strategy": "devops", "monitoring-setup": "devops", "incident-response": "devops",
+    "vulnerability-assessment": "security", "threat-modeling": "security", "compliance-audit": "security"
+  },
+  "deliverableTemplates": [
+    "product-strategy", "prd", "user-stories", "backlog", "roadmap", "kpi-dashboard", "stakeholder-map", "release-notes"
+  ],
+  "requiredApprovals": {
+    "product-strategy": ["tech-lead"], "prd": ["tech-lead", "ux-designer"], "roadmap": ["tech-lead"]
   }
 }
 ```

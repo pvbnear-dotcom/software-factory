@@ -387,6 +387,16 @@ export const ProjectSchema = z.object({
 export type Project = z.infer<typeof ProjectSchema>;
 
 /**
+ * Configuração do modelo
+ */
+export const ModelConfigSchema = z.object({
+  provider: z.string(),
+  model: z.string(),
+  temperature: z.number().optional(),
+  maxTokens: z.number().optional(),
+});
+
+/**
  * Configuração do agente (agent.config.json)
  */
 export const AgentConfigSchema = z.object({
@@ -400,7 +410,7 @@ export const AgentConfigSchema = z.object({
   softRedirects: z.record(AgentIdSchema),
   deliverableTemplates: z.array(z.string()),
   requiredApprovals: z.record(z.array(AgentIdSchema)),
-  model: z.string().optional(),
+  model: z.union([z.string(), ModelConfigSchema]).optional(),
   systemPrompt: z.string().optional(),
   tools: z.array(z.string()).optional(),
   permissions: z.object({
