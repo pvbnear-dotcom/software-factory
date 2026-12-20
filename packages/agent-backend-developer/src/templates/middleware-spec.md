@@ -2,52 +2,50 @@
 
 **Middleware:** {{middlewareName}}
 **Type:** {{type}}
-**Execution Order:** {{executionOrder}}
+**Scope:** {{scope}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{middleware.summary}}
+
+- **Order:** {{middleware.order}}
+- **Forwards Errors:** {{#if middleware.forwardsErrors}}Yes{{else}}No{{/if}}
+
+---
 
 ## Description
 
 {{description}}
 
-## Applies To
-
-{{#each appliesTo}}
-- {{method}} {{pathPattern}}{{#if exclude}} (EXCLUDED){{/if}}
-{{/each}}
-
-## Configuration
-
-{{#each configuration}}
-- {{@key}}: {{this}}
-{{/each}}
+---
 
 ## Dependencies
 
 {{#each dependencies}}
-- {{name}} ({{version}}): {{purpose}}
+- {{this}}
 {{/each}}
 
-## Logging
+---
 
-- **Enabled:** {{#if logging.enabled}}Yes{{else}}No{{/if}}
-- **Level:** {{logging.level}}
-- **Format:** {{logging.format}}
-- **Fields:** {{#each logging.fields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+## Configuration
 
-## Error Handling
-
-- **Catch Errors:** {{#if errorHandling.catchErrors}}Yes{{else}}No{{/if}}
-- **Rethrow:** {{#if errorHandling.rethrow}}Yes{{else}}No{{/if}}
-
-**Custom Error Codes:**
-{{#each errorHandling.customErrorCodes}}
-- {{code}} (HTTP {{httpStatus}}): {{message}}
+{{#each config}}
+- **{{@key}}:** {{this}}
 {{/each}}
+
+---
+
+| Setting | Value |
+|-------|-------|
+| Type | {{type}} |
+| Scope | {{scope}} |
+| Order | {{order}} |
+| Next Handler | {{#if nextHandler}}Yes{{else}}No{{/if}} |
+| Error Forwarding | {{#if errorForwarding}}Yes{{else}}No{{/if}} |
 
 ---
 

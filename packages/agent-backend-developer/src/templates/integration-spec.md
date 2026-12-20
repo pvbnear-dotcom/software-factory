@@ -1,89 +1,90 @@
 # Integration Specification
 
-**Integration:** {{integrationName}}
-**External System:** {{externalSystem}}
-**Type:** {{type}}
+**Spec:** {{specName}}
+**Service:** {{service}}
+**Protocol:** {{protocol}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
 
-- **Endpoint Count:** {{spec.endpointCount}}
-- **Scheduling Enabled:** {{#if scheduling.enabled}}Yes{{else}}No{{/if}}
-- **Cron:** {{scheduling.cron}}
-- **Response Time Target:** {{spec.responseTimeTarget}}
-- **Error Rate Target:** {{spec.errorRateTarget}}
+{{integration.summary}}
 
-## Authentication
+- **Service:** {{service}}
+- **Protocol:** {{protocol}}
+- **Endpoints:** {{integration.endpointCount}}
+- **Circuit Breaker:** {{#if integration.circuitBreaker}}Yes{{else}}No{{/if}}
+- **Fallback:** {{#if integration.fallback}}Yes{{else}}No{{/if}}
 
-- **Type:** {{authentication.type}}
-- **Credentials Storage:** {{authentication.credentialsStorage}}
+---
+
+## Service
+
+| Setting | Value |
+|-------|-------|
+| Base URL | {{baseUrl}} |
+| Protocol | {{protocol}} |
+
+### Authentication
+
+| Setting | Value |
+|-------|-------|
+| Type | {{authentication.type}} |
+| Header | {{authentication.header}} |
+| Secret Ref | {{authentication.secretRef}} |
+
+---
 
 ## Endpoints
 
 {{#each endpoints}}
-### {{method}} {{url}}
+### {{name}}
 
-- Timeout: {{timeout}}
-- Request Format: {{requestFormat}}
-- Response Format: {{responseFormat}}
+| Setting | Value |
+|-------|-------|
+| Method | {{method}} |
+| Path | {{path}} |
+| Timeout | {{timeout}} |
+| Retries | {{retries}} |
 
-**Retry Policy:**
-- Max Retries: {{retryPolicy.maxRetries}}
-- Backoff: {{retryPolicy.backoff}}
-- Retryable Status Codes: {{#each retryPolicy.retryableStatusCodes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-
-**Headers:**
-{{#each headers}}
-- {{@key}}: {{this}}
-{{/each}}
-
-**Query Params:**
-{{#each queryParams}}
-- {{@key}}: {{this}}
-{{/each}}
+**Request Schema:** {{requestSchema}}
+**Response Schema:** {{responseSchema}}
 
 {{/each}}
 
-## Data Mapping
+---
 
-{{#each dataMapping}}
-- {{sourceField}} → {{targetField}} ({{#if required}}Required{{else}}Optional{{/if}})
-  - Transformation: {{transformation}}
-  - Default Value: {{#if defaultValue}}{{defaultValue}}{{else}}-{{/if}}
-{{/each}}
+## Circuit Breaker
 
-## Error Handling
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if circuitBreaker.enabled}}Yes{{else}}No{{/if}} |
+| Failure Threshold | {{circuitBreaker.failureThreshold}} |
+| Reset Timeout | {{circuitBreaker.resetTimeout}} |
+| Half Open Requests | {{circuitBreaker.halfOpenRequests}} |
 
-**Circuit Breaker:**
-- **Enabled:** {{#if errorHandling.circuitBreaker.enabled}}Yes{{else}}No{{/if}}
-- **Failure Threshold:** {{errorHandling.circuitBreaker.failureThreshold}}
-- **Recovery Timeout:** {{errorHandling.circuitBreaker.recoveryTimeout}}
+---
 
-**Fallback:**
-- **Enabled:** {{#if errorHandling.fallback.enabled}}Yes{{else}}No{{/if}}
-- **Static:** {{#if errorHandling.fallback.static}}Yes{{else}}No{{/if}}
+## Fallback
 
-- **Dead Letter:** {{#if errorHandling.deadLetter}}Yes{{else}}No{{/if}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if fallback.enabled}}Yes{{else}}No{{/if}} |
+| Strategy | {{fallback.strategy}} |
+| Static Response | {{fallback.staticResponse}} |
 
-## Scheduling
-
-- **Enabled:** {{#if scheduling.enabled}}Yes{{else}}No{{/if}}
-- **Cron:** {{scheduling.cron}}
-- **Timezone:** {{scheduling.timezone}}
-- **Concurrent Execution:** {{#if scheduling.concurrentExecution}}Yes{{else}}No{{/if}}
-- **Misfire Policy:** {{scheduling.misfirePolicy}}
+---
 
 ## Monitoring
 
-- **Health Check Endpoint:** {{monitoring.healthCheckEndpoint}}
-
-**Alerts:**
-{{#each monitoring.alerts}}
-- {{name}}: {{condition}} (Severity: {{severity}})
-{{/each}}
+| Setting | Value |
+|-------|-------|
+| Latency | {{#if monitoring.latency}}Yes{{else}}No{{/if}} |
+| Error Rate | {{#if monitoring.errorRate}}Yes{{else}}No{{/if}} |
+| Throughput | {{#if monitoring.throughput}}Yes{{else}}No{{/if}} |
+| Alerts | {{#each monitoring.alerts}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
 ---
 

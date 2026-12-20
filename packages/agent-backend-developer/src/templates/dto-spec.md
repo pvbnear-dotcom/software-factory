@@ -1,51 +1,60 @@
 # DTO Specification
 
-**Domain:** {{domain}}
+**DTO:** {{dtoName}}
+**Purpose:** {{purpose}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
 
-## DTOs
+{{dto.summary}}
 
-{{#each dtos}}
-### {{name}} ({{type}})
+- **Purpose:** {{purpose}}
+- **Fields:** {{dto.fieldCount}}
+- **Serializable:** {{#if dto.serializable}}Yes{{else}}No{{/if}}
 
-{{description}}
+---
 
-**Inherits From:** {{#if inheritsFrom}}{{inheritsFrom}}{{else}}N/A{{/if}}
+## Inheritance
 
-**Properties:**
-{{#each properties}}
-- {{name}} ({{type}}) - {{#if nullable}}Nullable{{else}}Not Null{{/if}} - {{#if optional}}Optional{{else}}Required{{/if}}
-  - Description: {{description}}
-  - Default: {{#if defaultValue}}{{defaultValue}}{{else}}-{{/if}}
-  - Example: {{#if example}}{{example}}{{else}}-{{/if}}
-  - Validation: {{#each validation}}{{rule}}({{#each params}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}): {{message}} {{/each}}
+{{#if inheritance}}
+**Extends:** {{inheritance}}
+{{else}}
+None
+{{/if}}
+
+---
+
+## Fields
+
+{{#each fields}}
+### {{name}}
+
+- **Type:** {{type}}
+- **Optional:** {{#if optional}}Yes{{else}}No{{/if}}{{#if default}} Default: {{default}}{{/if}}
+- **Description:** {{description}}
+- **Example:** {{#if example}}{{JSONstringify example}}{{else}}N/A{{/if}}
+
+#### Validation
+{{#each validation}}
+- {{this}}
 {{/each}}
 
-**Nested:**
-{{#each nested}}
-- {{name}} → {{dto}} ({{#if array}}Array{{else}}Single{{/if}})
 {{/each}}
 
 ---
 
-{{/each}}
-
-## Mappings
-
-{{#each mappings}}
-- {{from}} → {{to}} ({{mappingType}}){{#if mappingFunctionName}} via {{mappingFunctionName}}{{/if}}
-{{/each}}
-
 ## Serialization
 
-- **Strategy:** {{serialization.strategy}}
-- **Exclude Nulls:** {{#if serialization.excludeNulls}}Yes{{else}}No{{/if}}
-- **Date Format:** {{serialization.dateFormat}}{{#if serialization.dateCustomFormat}} ({{serialization.dateCustomFormat}}){{/if}}
+| Setting | Value |
+|-------|-------|
+| Strategy | {{serialization.strategy}} |
+| Exclude Null | {{#if serialization.excludeNull}}Yes{{else}}No{{/if}} |
+| Exclude Undefined | {{#if serialization.excludeUndefined}}Yes{{else}}No{{/if}} |
+
+**OpenAPI Schema:** {{#if openApiSchema}}Yes{{else}}No{{/if}}
 
 ---
 

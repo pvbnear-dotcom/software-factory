@@ -2,75 +2,67 @@
 
 **Repository:** {{repositoryName}}
 **Entity:** {{entity}}
-**Table:** {{tableName}}
-**Dialect:** {{dialect}}
 **ORM:** {{orm}}
+**Data Source:** {{dataSource}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{repository.summary}}
+
+- **Entity:** {{entity}}
+- **Methods:** {{repository.methodCount}}
+- **Soft Delete:** {{#if repository.softDelete}}Yes{{else}}No{{/if}}
+- **Paginated:** {{#if repository.paginated}}Yes{{else}}No{{/if}}
+
+---
 
 ## Methods
 
 {{#each methods}}
 ### {{name}}
 
-{{description}}
-
-**Signature:** {{signature}}
+**Description:** {{description}}
 **Return Type:** {{returnType}}
 **Async:** {{#if async}}Yes{{else}}No{{/if}}
-**Operation:** {{operation}}
-**Pagination:** {{#if pagination}}Enabled{{else}}Disabled{{/if}}
-**Sorting:** {{#if sorting}}Enabled{{else}}Disabled{{/if}}
-**Filtering:** {{#if filtering}}Enabled{{else}}Disabled{{/if}}
+**Transactional:** {{#if transactional}}Yes{{else}}No{{/if}}
 
-{{#if query}}
-**Query:**
-```
-{{query}}
-```
-{{/if}}
-
-**Parameters:**
+#### Parameters
 {{#each parameters}}
-- {{name}} ({{type}}) - {{#if required}}Required{{else}}Optional{{/if}}
+- **{{name}}** ({{type}})
 {{/each}}
 
-**Includes:** {{#each includes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-**Exclusions:** {{#each exclusions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+{{/each}}
 
 ---
 
+## Custom Queries
+
+{{#each customQueries}}
+### {{name}}
+
+**Description:** {{description}}
+
+```
+{{query}}
+```
+
 {{/each}}
 
-## Transactions
+---
 
-- **Enabled:** {{#if transactions.enabled}}Yes{{else}}No{{/if}}
-- **Propagation:** {{transactions.propagation}}
-- **Isolation Level:** {{transactions.isolationLevel}}
+## Configuration
 
-## Soft Delete
-
-- **Enabled:** {{#if softDelete.enabled}}Yes{{else}}No{{/if}}
-- **Column:** {{softDelete.column}}
-- **Filter by Default:** {{#if softDelete.filterByDefault}}Yes{{else}}No{{/if}}
-
-## Auditing
-
-- **Enabled:** {{#if auditing.enabled}}Yes{{else}}No{{/if}}
-- **Created At Column:** {{auditing.createdAtColumn}}
-- **Updated At Column:** {{auditing.updatedAtColumn}}
-- **Created By Column:** {{auditing.createdByColumn}}
-- **Updated By Column:** {{auditing.updatedByColumn}}
-
-## Indexes
-
-{{#each indexes}}
-- {{name}} ({{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}) - {{#if unique}}Unique{{else}}Non-unique{{/if}}
-{{/each}}
+| Setting | Value |
+|-------|-------|
+| ORM | {{orm}} |
+| Data Source | {{dataSource}} |
+| Soft Delete | {{#if softDelete}}Enabled{{else}}Disabled{{/if}} |
+| Default Page Size | {{pagination.defaultPageSize}} |
+| Max Page Size | {{pagination.maxPageSize}} |
 
 ---
 

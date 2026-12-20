@@ -1,47 +1,73 @@
 # Pagination Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Strategy:** {{strategy}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{pagination.summary}}
 
 - **Strategy:** {{strategy}}
-- **Default Page Size:** {{defaultPageSize}}
-- **Max Page Size:** {{maxPageSize}}
-- **Sorting Enabled:** {{#if sorting.enabled}}Yes{{else}}No{{/if}}
-- **Default Sort:** {{sorting.defaultSort}}
-- **Filtering Enabled:** {{#if filtering.enabled}}Yes{{else}}No{{/if}}
+- **Default Page Size:** {{pagination.defaultPageSize}}
+- **Max Page Size:** {{pagination.maxPageSize}}
+- **Cursor Based:** {{#if pagination.cursorBased}}Yes{{else}}No{{/if}}
 
-## Response Format
-
-- **Include Metadata:** {{#if responseFormat.includeMetadata}}Yes{{else}}No{{/if}}
-- **Metadata Fields:** {{#each responseFormat.metadataFields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+---
 
 ## Query Parameters
 
-{{#each queryParams}}
-- {{name}} ({{type}}) - {{#if required}}Required{{else}}Optional{{/if}} - {{description}}{{#if defaultValue} (default: {{defaultValue}}){{/if}}
-{{/each}}
+| Param | Value |
+|-------|-------|
+| Page | {{queryParams.page}} |
+| Page Size | {{queryParams.pageSize}} |
+| Sort | {{queryParams.sort}} |
+| Order | {{queryParams.order}} |
 
-## Sorting
+---
 
-- **Enabled:** {{#if sorting.enabled}}Yes{{else}}No{{/if}}
-- **Default Sort:** {{sorting.defaultSort}}
-- **Allowed Fields:** {{#each sorting.allowedFields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Sort Order:** {{sorting.sortOrder}}
+## Response Format
 
-## Filtering
+| Field | Value |
+|-------|-------|
+| Data | {{responseFormat.data}} |
+| Meta | {{responseFormat.meta}} |
+| Links | {{responseFormat.links}} |
 
-- **Enabled:** {{#if filtering.enabled}}Yes{{else}}No{{/if}}
-- **Operators:** {{#each filtering.operators}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Allowed Fields:** {{#each filtering.allowedFields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+---
 
-## Cursor Encoding
+## Links
 
-- **Encoding:** {{cursorEncoding}}
+| Link | Value |
+|-----|-------|
+| Self | {{links.self}} |
+| First | {{links.first}} |
+| Last | {{links.last}} |
+| Next | {{links.next}} |
+| Prev | {{links.prev}} |
+
+---
+
+## Cursor Config
+
+| Setting | Value |
+|-------|-------|
+| Field | {{#if cursorConfig}}{{cursorConfig.field}}{{/if}} |
+| Direction | {{#if cursorConfig}}{{cursorConfig.direction}}{{/if}} |
+| Encoded | {{#if cursorConfig}}{{#if cursorConfig.encoded}}Yes{{else}}No{{/if}}{{/if}} |
+
+---
+
+## Edge Cases
+
+| Case | Handled |
+|------|---------|
+| Empty Result | {{#if edgeCases.emptyResult}}Yes{{else}}No{{/if}} |
+| Invalid Page | {{#if edgeCases.invalidPage}}Yes{{else}}No{{/if}} |
+| Oversized Page | {{#if edgeCases.oversizedPage}}Yes{{else}}No{{/if}} |
 
 ---
 

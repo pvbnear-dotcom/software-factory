@@ -1,83 +1,77 @@
 # Logging & Monitoring Specification
 
-**Service:** {{serviceName}}
-**Project:** {{specName}}
+**Spec:** {{specName}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{spec.summary}}
+
+- **Log Level:** {{spec.logLevel}}
+- **Metrics Enabled:** {{#if spec.metricsEnabled}}Yes{{else}}No{{/if}}
+- **Tracing Enabled:** {{#if spec.tracingEnabled}}Yes{{else}}No{{/if}}
+- **Alerting Enabled:** {{#if spec.alertingEnabled}}Yes{{else}}No{{/if}}
+- **Health Checks Enabled:** {{#if spec.healthChecksEnabled}}Yes{{else}}No{{/if}}
+
+---
 
 ## Logging
 
-- **Level:** {{logging.level}}
-- **Format:** {{logging.format}}
-- **Correlation ID:** {{#if logging.correlationId}}Yes{{else}}No{{/if}}
-- **Trace ID:** {{#if logging.traceId}}Yes{{else}}No{{/if}}
-- **Span ID:** {{#if logging.spanId}}Yes{{else}}No{{/if}}
-- **Sensitive Data Masking:** {{#if logging.sensitiveDataMasking.enabled}}Yes{{else}}No{{/if}}
-  - Fields: {{#each logging.sensitiveDataMasking.fields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-  - Mask Pattern: {{logging.sensitiveDataMasking.maskPattern}}
+| Setting | Value |
+|-------|-------|
+| Level | {{logging.level}} |
+| Format | {{logging.format}} |
+| Correlation ID | {{#if logging.correlationId}}Yes{{else}}No{{/if}} |
+| Request ID | {{#if logging.requestId}}Yes{{else}}No{{/if}} |
+| User ID | {{#if logging.userId}}Yes{{else}}No{{/if}} |
+| Mask Sensitive Fields | {{#each logging.maskSensitiveFields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Destinations | {{#each logging.destinations}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-**Destinations:**
-{{#each logging.destinations}}
-- {{name}} ({{type}}) - Level: {{level}}
-  - Rotation: maxSize={{rotation.maxSize}}, maxFiles={{rotation.maxFiles}}, maxAge={{rotation.maxAge}}
-{{/each}}
-
-**Structured Fields:**
-{{#each logging.structuredFields}}
-- {{name}} ({{source}}) - {{#if required}}Required{{else}}Optional{{/if}}
-{{/each}}
+---
 
 ## Metrics
 
-- **Enabled:** {{#if metrics.enabled}}Yes{{else}}No{{/if}}
-- **Registry:** {{metrics.registry}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if metrics.enabled}}Yes{{else}}No{{/if}} |
+| Provider | {{metrics.provider}} |
+| Counters | {{#each metrics.counters}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Histograms | {{#each metrics.histograms}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Gauges | {{#each metrics.gauges}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-**Counters:**
-{{#each metrics.counters}}
-- {{name}}: {{description}} (Labels: {{#each labels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}})
-{{/each}}
-
-**Gauges:**
-{{#each metrics.gauges}}
-- {{name}}: {{description}} (Labels: {{#each labels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}})
-{{/each}}
-
-**Histograms:**
-{{#each metrics.histograms}}
-- {{name}}: {{description}} (Buckets: {{#each buckets}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}, Labels: {{#each labels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}})
-{{/each}}
+---
 
 ## Tracing
 
-- **Enabled:** {{#if tracing.enabled}}Yes{{else}}No{{/if}}
-- **Provider:** {{tracing.provider}}
-- **Sampling Rate:** {{tracing.samplingRate}}
-- **Propagation:** {{tracing.propagation}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if tracing.enabled}}Yes{{else}}No{{/if}} |
+| Provider | {{tracing.provider}} |
+| Sampling Rate | {{tracing.samplingRate}} |
+| Propagation | {{#each tracing.propagation}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-## Health Checks
-
-- **Enabled:** {{#if healthChecks.enabled}}Yes{{else}}No{{/if}}
-- **Endpoint:** {{healthChecks.endpoint}}
-- **Interval:** {{healthChecks.interval}}
-
-**Checks:**
-{{#each healthChecks.checks}}
-- {{name}} ({{type}}) - Timeout: {{timeout}}
-{{/each}}
+---
 
 ## Alerting
 
-- **Enabled:** {{#if alerting.enabled}}Yes{{else}}No{{/if}}
-- **Channels:** {{#each alerting.channels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if alerting.enabled}}Yes{{else}}No{{/if}} |
+| Channels | {{#each alerting.channels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Severity Levels | {{#each alerting.severityLevels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-**Rules:**
-{{#each alerting.rules}}
-- {{name}}: {{metric}} threshold {{threshold}} for {{duration}} (Severity: {{severity}})
-{{/each}}
+---
+
+## Health Checks
+
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if healthChecks.enabled}}Yes{{else}}No{{/if}} |
+| Endpoints | {{#each healthChecks.endpoints}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Interval | {{healthChecks.interval}} |
 
 ---
 

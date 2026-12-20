@@ -1,79 +1,109 @@
 # Async Processing Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Broker:** {{broker}}
+**Pattern:** {{pattern}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
 
+{{async.summary}}
+
+- **Broker:** {{broker}}
 - **Pattern:** {{pattern}}
-- **Provider:** {{provider}}
-- **Topic Count:** {{spec.topicCount}}
-- **Consumer Count:** {{spec.consumerCount}}
-- **Total Concurrency:** {{spec.totalConcurrency}}
-- **Producer Count:** {{spec.producerCount}}
-- **Dead Letter Queue:** {{#if spec.deadLetterQueue}}Yes{{else}}No{{/if}}
-- **Max Redeliveries:** {{spec.maxRedeliveries}}
-- **Lag Threshold:** {{spec.lagThreshold}}
-- **Error Rate Threshold:** {{spec.errorRateThreshold}}
+- **Queues:** {{async.queueCount}}
+- **Consumers:** {{async.consumerCount}}
+- **Retry Enabled:** {{#if async.retryEnabled}}Yes{{else}}No{{/if}}
 
-## Topics
+---
 
-{{#each topics}}
+## Broker
+
+| Setting | Value |
+|-------|-------|
+| Broker | {{broker}} |
+| Pattern | {{pattern}} |
+
+---
+
+## Exchanges
+
+{{#each exchanges}}
+- **{{name}}** ({{type}}){{#if durable}} durable{{/if}}
+{{/each}}
+
+---
+
+## Queues
+
+{{#each queues}}
 ### {{name}}
 
-- Type: {{type}}
-- Partitions: {{partitions}}
-- Replication Factor: {{replicationFactor}}
-- Retention: {{retention}}
-- Cleanup Policy: {{cleanupPolicy}}
+| Setting | Value |
+|-------|-------|
+| Durable | {{#if durable}}Yes{{else}}No{{/if}} |
+| Exclusive | {{#if exclusive}}Yes{{else}}No{{/if}} |
+| Auto Delete | {{#if autoDelete}}Yes{{else}}No{{/if}} |
+| Max Length | {{maxLength}} |
+| Dead Letter Exchange | {{deadLetterExchange}} |
+| Dead Letter Routing Key | {{deadLetterRoutingKey}} |
 
 {{/each}}
+
+---
 
 ## Consumers
 
 {{#each consumers}}
 ### {{name}}
 
-- Group ID: {{groupId}}
-- Concurrency: {{concurrency}}
-- Prefetch Count: {{prefetchCount}}
-- Topics: {{#each topics}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Auto Ack: {{#if autoAck}}Yes{{else}}No{{/if}}
-- Retry Policy: maxRetries={{retryPolicy.maxRetries}}, backoff={{retryPolicy.backoff}}, deadLetter={{#if retryPolicy.deadLetter}}Yes{{else}}No{{/if}}
+| Setting | Value |
+|-------|-------|
+| Queue | {{queue}} |
+| Concurrency | {{concurrency}} |
+| Prefetch | {{prefetch}} |
+| Acknowledgment | {{acknowledgment}} |
 
 {{/each}}
+
+---
 
 ## Producers
 
 {{#each producers}}
 ### {{name}}
 
-- Topics: {{#each topics}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Serialization: {{serialization}}
-- Compression: {{compression}}
-- Delivery Guarantee: {{deliveryGuarantee}}
+| Setting | Value |
+|-------|-------|
+| Exchange | {{exchange}} |
+| Routing Key | {{routingKey}} |
+| Mandatory | {{#if mandatory}}Yes{{else}}No{{/if}} |
 
 {{/each}}
 
-## Message Schema
+---
 
-- **Format:** {{messageSchema.format}}
-- **Registry:** {{messageSchema.registry}}
-- **Versioning:** {{messageSchema.versioning}}
+## Retry
 
-## Error Handling
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if retry.enabled}}Yes{{else}}No{{/if}} |
+| Max Retries | {{retry.maxRetries}} |
+| Backoff | {{retry.backoff}} |
+| Initial Delay | {{retry.initialDelay}} |
 
-- **Dead Letter Queue:** {{#if errorHandling.deadLetterQueue}}Yes{{else}}No{{/if}}
-- **Max Redeliveries:** {{errorHandling.maxRedeliveries}}
-- **Retry Backoff:** {{errorHandling.retryBackoff}}
+---
 
-**Circuit Breaker:**
-- **Enabled:** {{#if errorHandling.circuitBreaker.enabled}}Yes{{else}}No{{/if}}
-- **Threshold:** {{errorHandling.circuitBreaker.threshold}}
-- **Timeout:** {{errorHandling.circuitBreaker.timeout}}
+## Dead Letter
+
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if deadLetter.enabled}}Yes{{else}}No{{/if}} |
+| Queue | {{deadLetter.queue}} |
+| Max Delivery Count | {{deadLetter.maxDeliveryCount}} |
 
 ---
 

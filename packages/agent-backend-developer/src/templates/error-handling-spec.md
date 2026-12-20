@@ -1,69 +1,79 @@
 # Error Handling Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
 
-## Global Handler
+{{errors.summary}}
 
-- **Enabled:** {{#if globalHandler.enabled}}Yes{{else}}No{{/if}}
-- **Format:** {{globalHandler.format}}
-- **Include Stack Trace:** {{#if globalHandler.includeStackTrace}}Yes{{else}}No{{/if}}
-- **Environment Dependent:** {{#if globalHandler.environmentDependent}}Yes{{else}}No{{/if}}
+- **Global Handler:** {{#if errors.globalHandler}}Yes{{else}}No{{/if}}
+- **Error Levels:** {{errors.errorLevelCount}}
+- **Known Errors:** {{errors.knownErrorCount}}
+- **Logging Enabled:** {{#if errors.loggingEnabled}}Yes{{else}}No{{/if}}
 
-## Error Categories
+---
 
-{{#each errorCategories}}
-### {{name}}
+## Error Format
 
-- Code: {{code}}
-- HTTP Status: {{httpStatus}}
-- Log Level: {{logLevel}}
-- Notify Team: {{#if notifyTeam}}Yes{{else}}No{{/if}}
-- Retryable: {{#if retryable}}Yes{{else}}No{{/if}}
-- User Message: {{userMessage}}
-- Developer Message: {{developerMessage}}
+| Field | Value |
+|-------|-------|
+| Code | {{errorFormat.code}} |
+| Message | {{errorFormat.message}} |
+| Details | {{#if errorFormat.details}}{{JSONstringify errorFormat.details}}{{else}}N/A{{/if}} |
+| Timestamp | {{errorFormat.timestamp}} |
+| Trace ID | {{errorFormat.traceId}} |
 
+---
+
+## Error Levels
+
+{{#each errorLevels}}
+- **{{level}}:** HTTP {{httpStatus}}, Log {{logLevel}}, Notify Team: {{#if notifyTeam}}Yes{{else}}No{{/if}}
 {{/each}}
 
-## Exception Hierarchy
+---
 
-{{#each exceptionHierarchy}}
-### {{name}}
+## Known Errors
 
-- Extends: {{extends}}
-- Code: {{code}}
-- HTTP Status: {{httpStatus}}
-
+{{#each knownErrors}}
+- **{{code}}:** {{message}} ({{category}}) → HTTP {{httpStatus}}
+  - Resolution: {{resolution}}
 {{/each}}
+
+---
+
+## Validation Errors
+
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if validationErrors.enabled}}Yes{{else}}No{{/if}} |
+| Format | {{validationErrors.format}} |
+| Include Field | {{#if validationErrors.includeField}}Yes{{else}}No{{/if}} |
+
+---
 
 ## Logging
 
-- **Levels:** {{#each logging.levels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Destinations:** {{#each logging.destinations}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Correlation ID:** {{#if logging.correlationId}}Yes{{else}}No{{/if}}
-- **Request ID:** {{#if logging.requestId}}Yes{{else}}No{{/if}}
-- **User ID:** {{#if logging.userId}}Yes{{else}}No{{/if}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if logging.enable}}Yes{{else}}No{{/if}} |
+| Include Stack | {{#if logging.includeStack}}Yes{{else}}No{{/if}} |
+| Mask Sensitive | {{#if logging.maskSensitive}}Yes{{else}}No{{/if}} |
+| Destinations | {{#each logging.destinations}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+
+---
 
 ## Monitoring
 
-**Alerts:**
-{{#each monitoring.alerts}}
-- {{name}}: {{condition}} (Severity: {{severity}}, Channel: {{channel}})
-{{/each}}
-
-**Dashboards:** {{#each monitoring.dashboards}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-
-## Client Handling
-
-- **Expose Details:** {{#if clientHandling.exposeDetails}}Yes{{else}}No{{/if}}
-- **Localization:** {{#if clientHandling.localization}}Yes{{else}}No{{/if}}
-- **Default Locale:** {{clientHandling.defaultLocale}}
-- **Fallback Message:** {{clientHandling.fallbackMessage}}
+| Setting | Value |
+|-------|-------|
+| Alerts | {{#if monitoring.alerts}}Yes{{else}}No{{/if}} |
+| Metrics | {{#each monitoring.metrics}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Dashboards | {{#each monitoring.dashboards}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
 ---
 

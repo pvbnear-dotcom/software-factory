@@ -1,155 +1,95 @@
 # API Specification
 
-**API:** {{apiTitle}}
-**Version:** {{apiVersion}}
+**API:** {{apiName}}
+**Base Path:** {{basePath}}
 **Protocol:** {{protocol}}
+**Version:** {{version}}
 **Authentication:** {{authentication}}
-**Base URL:** {{baseUrl}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-## Description
+## Overview
 
-{{description}}
+{{spec.summary}}
 
-## Servers
+- **Resources:** {{spec.resourceCount}}
+- **Authentication:** {{spec.authentication}}
+- **Versioned:** {{#if spec.versioned}}Yes{{else}}No{{/if}}
 
-{{#each servers}}
-### {{description}}
-- **URL:** {{url}}
-{{#if variables}}
-- **Variables:**
-{{#each variables}}
-  - {{@key}}: {{this}}
-{{/each}}
-{{/if}}
-{{/each}}
+---
 
-## Tags
+## Resources
 
-{{#each tags}}
-### {{name}}
-{{description}}
-{{/each}}
-
-## Endpoints
-
-{{#each endpoints}}
-### {{method.toUpperCase()}} {{path}}
-
-**Summary:** {{summary}}
+{{#each resources}}
+### {{name}} ({{endpoint}})
 
 **Description:** {{description}}
 
-**Operation ID:** {{operationId}}
-
-**Tags:** {{#each tags}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-
-**Deprecated:** {{#if deprecated}}Yes{{else}}No{{/if}}
-
-#### Parameters
-
-{{#each parameters}}
-- **{{name}}** ({{in}}) - {{#if required}}Required{{else}}Optional{{/if}}
-  - Type: {{schema.type}}{{#if schema.format}} ({{schema.format}}){{/if}}
-  - Description: {{description}}
-  - Example: {{#if schema.example}}{{schema.example}}{{else}}N/A{{/if}}
+#### Methods
+{{#each methods}}
+- {{this}}
 {{/each}}
 
-{{#if requestBody}}
+#### Query Params
+{{#each queryParams}}
+- **{{name}}** ({{type}}){{#if required}} required{{else}} optional{{/if}}
+{{/each}}
+
+#### Path Params
+{{#each pathParams}}
+- **{{name}}** ({{type}})
+{{/each}}
+
 #### Request Body
-- Content Type: {{requestBody.contentType}}
-- Required: {{#if requestBody.required}}Yes{{else}}No{{/if}}
-- Schema:
-  - Type: {{requestBody.schema.type}}{{#if requestBody.schema.ref}} (ref: {{requestBody.schema.ref}}){{/if}}
-  - Example: {{#if requestBody.schema.example}}{{requestBody.schema.example}}{{else}}N/A{{/if}}
+{{#if requestBody}}
+- **Content Type:** {{requestBody.contentType}}
+- **Schema:** {{requestBody.schema}}
+{{else}}
+None
 {{/if}}
 
 #### Responses
-
 {{#each responses}}
-- **{{statusCode}}** - {{description}}
-  - Content Type: {{contentType}}
-  - Schema Type: {{schema.type}}{{#if schema.ref}} (ref: {{schema.ref}}){{/if}}
-  - Example: {{#if schema.example}}{{schema.example}}{{else}}N/A{{/if}}
-  {{#if headers}}
-  - Headers:
-    {{#each headers}}
-      - {{@key}}: {{type}} - {{description}}
-    {{/each}}
-  {{/if}}
+- **{{statusCode}}** — {{description}} ({{contentType}})
 {{/each}}
 
-#### Security
-
-{{#each security}}
-{{#each this}}
-  - {{@key}}: {{#each this}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+#### Error Responses
+{{#each errorResponses}}
+- **{{statusCode}}** — {{description}} ({{errorCode}})
 {{/each}}
+
 {{/each}}
 
 ---
 
-{{/each}}
+## Error Handling
 
-## Components
+| Control | Status |
+|---------|--------|
+| Global Handler | {{#if errorHandling.globalHandler}}Enabled{{else}}Disabled{{/if}} |
+| Standard Error Format | {{#if errorHandling.standardErrorFormat}}Enabled{{else}}Disabled{{/if}} |
+| Validation Errors | {{#if errorHandling.validationErrors}}Enabled{{else}}Disabled{{/if}} |
 
-### Schemas
+---
 
-{{#each components.schemas}}
-#### {{name}}
+## Rate Limiting
 
-- Type: {{type}}
-{{#if properties}}
-- Properties:
-{{#each properties}}
-  - {{@key}}: {{type}}{{#if format}} ({{format}}){{/if}} - {{description}}{{#if example} | Example: {{example}}{{/if}}
-{{/each}}
-{{/if}}
-{{#if required}}
-- Required: {{#each required}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/if}}
-{{#if example}}
-- Example: {{example}}
-{{/if}}
+| Setting | Value |
+|---------|-------|
+| Enabled | {{#if rateLimiting.enabled}}Yes{{else}}No{{/if}} |
+| Requests per Minute | {{rateLimiting.requestsPerMinute}} |
 
-{{/each}}
+---
 
-### Security Schemes
+## Documentation
 
-{{#each components.securitySchemes}}
-#### {{name}}
-
-- Type: {{type}}{{#if scheme}} ({{scheme}}){{/if}}{{#if bearerFormat}} Bearer Format: {{bearerFormat}}{{/if}}{{#if in}} In: {{in}}{{/if}}
-
-{{/each}}
-
-## Error Responses
-
-{{#each errorResponses}}
-### {{statusCode}} - {{code}}
-
-{{message}}
-
-{{#if fields}}
-**Fields:**
-{{#each fields}}
-- {{field}}: {{message}}
-{{/each}}
-{{/if}}
-
-{{/each}}
-
-## Specification Summary
-
-{{specification.summary}}
-
-- **Protocol:** {{specification.protocol}}
-- **Authentication:** {{specification.authentication}}
-- **Endpoint Count:** {{specification.endpointCount}}
-- **Methods:** {{#each specification.methods}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+| Format | Status |
+|--------|--------|
+| Swagger/OpenAPI | {{#if documentation.swagger}}Enabled{{else}}Disabled{{/if}} |
+| Postman | {{#if documentation.postman}}Enabled{{else}}Disabled{{/if}} |
+| ReDoc | {{#if documentation.redoc}}Enabled{{else}}Disabled{{/if}} |
 
 ---
 

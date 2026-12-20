@@ -334,6 +334,89 @@ export function validateCompetence(
 **Templates:** `packages/agent-security/src/templates/` (9 templates)
 **Testes:** `packages/agent-security/tests/competence.test.ts`
 
+---
+
+### 7. Backend Developer ✅ Implementado
+
+**Domínio:** Desenvolvimento backend, APIs REST/GraphQL, banco de dados relacional e NoSQL, lógica de negócio e camadas de serviço (repository, service, controller)
+
+**Competências Permitidas:**
+- API Development (REST, GraphQL, gRPC — contratos, versionamento, rate limiting, cache)
+- Database Design (schemas, tabelas, índices, relacionamentos, migrações, normalização)
+- Backend Development (camadas service, repository, controller, DTOs, middlewares)
+- Business Logic Implementation (regras de negócio, camadas de serviço)
+- Authentication & Authorization (JWT, OAuth2, RBAC, políticas, gerenciamento de sessão)
+- Error Handling & Logging (tratamento de erros, logging estruturado, monitoramento)
+- Integration (clientes HTTP, circuit breaker, fallback, comunicação com serviços externos)
+- Async Processing (filas, pub/sub, brokers, retry, dead-letter)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Product decisions (→ Product Manager)
+- ❌ UX/UI design (→ UX Designer)
+- ❌ Application code implementation — frontend (→ Frontend Developer)
+- ❌ Database schema design — só dentro de seu domínio (banco próprio)
+- ❌ API contract definition — só dentro de seu domínio
+- ❌ Architecture decisions (→ Tech Lead)
+- ❌ Coding standards (→ Tech Lead)
+- ❌ Testing strategy (→ QA/Tech Lead)
+- ❌ Infrastructure/Deployment (→ DevOps)
+- ❌ Security implementation (→ Security)
+- ❌ Threat modeling (→ Security)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Architecture decisions → Tech Lead
+- ⚠️ Tech stack selection → Tech Lead
+- ⚠️ CI/CD configuration → DevOps
+- ⚠️ Deployment strategy → DevOps
+- ⚠️ Security requirements → Security
+- ⚠️ Threat modeling → Security
+- ⚠️ Compliance audit → Security
+- ⚠️ UX design → UX Designer
+- ⚠️ Product prioritization → Product Manager
+- ⚠️ Requirements gathering → Product Manager
+- ⚠️ Testing strategy → QA
+- ⚠️ Test automation → QA
+- ⚠️ Quality gates → QA
+- ⚠️ Frontend implementation → Frontend Developer
+
+**Permissões CONTEXTUAIS:**
+- ✅ Revisar contratos de API (contract-compliance-only, backward-compatibility-focus)
+- ✅ Revisar schemas de banco de dados (schema-validation-only, data-integrity-focus)
+- ✅ Colaborar em RFCs de backend (implementation-feasibility-only)
+- ✅ Validar performance de queries SQL (query-analysis-only, index-recommendation-only)
+- ✅ Ler código para contexto de implementação (read-only, implementation-context-only)
+- ✅ Auditar implementação backend (read-only, code-quality-only, report-findings-only)
+
+**Deliverables Padrão:**
+- `api-specification.md` — Especificação de API REST/GraphQL
+- `database-schema.md` — Schema de banco de dados
+- `service-layer-spec.md` — Camada de serviço
+- `repository-layer-spec.md` — Camada de repositório
+- `controller-layer-spec.md` — Camada de controlador
+- `dto-spec.md` — Data Transfer Objects
+- `middleware-spec.md` — Middlewares
+- `authentication-authorization-plan.md` — Plano de autenticação/autorização
+- `error-handling-spec.md` — Tratamento de erros
+- `logging-monitoring-spec.md` — Logging e monitoramento
+- `migration-plan.md` — Plano de migração
+- `api-contract.md` — Contrato de API
+- `pagination-spec.md` — Paginação
+- `filtering-sorting-spec.md` — Filtragem e ordenação
+- `api-versioning-spec.md` — Versionamento de API
+- `rate-limiting-spec.md` — Rate limiting
+- `caching-spec.md` — Cache
+- `async-processing-spec.md` — Processamento assíncrono
+- `integration-spec.md` — Integração com serviços externos
+- `code-generation-spec.md` — Geração de código
+- `collaboration-record.md` — Registro de colaboração
+- `api-contract-review.md` — Revisão de contrato de API
+- `database-schema-review.md` — Revisão de schema
+- `backend-implementation-audit.md` — Auditoria de implementação
+
+**Configuração:** `packages/agent-backend-developer/agent.config.json`
+**Templates:** `packages/agent-backend-developer/src/templates/` (24 templates)
+**Testes:** `packages/agent-backend-developer/tests/competence.test.ts` (159 testes)
+
 **Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas (OKRs/KPIs), stakeholder management
 
 **Competências Permitidas:**

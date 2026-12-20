@@ -1,90 +1,81 @@
 # Migration Plan
 
 **Plan:** {{planName}}
-**Database:** {{database}}
-**Current Version:** {{currentVersion}}
-**Target Version:** {{targetVersion}}
-**Tool:** {{tool}}
+**Database Type:** {{databaseType}}
+**Migration Tool:** {{migrationTool}}
 **Strategy:** {{strategy}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{plan.summary}}
 
-- **Migration Count:** {{plan.migrationCount}}
-- **Requires Downtime:** {{#if plan.requiresDowntime}}Yes{{else}}No{{/if}}
-- **High Risk Migrations:** {{plan.highRiskMigrations}}
-- **Backup Before Migration:** {{#if plan.backupBeforeMigration}}Yes{{else}}No{{/if}}
-- **RTO:** {{plan.rto}}
-- **RPO:** {{plan.rpo}}
-- **Pre-migration Checks:** {{plan.preMigrationChecks}}
-- **Post-migration Checks:** {{plan.postMigrationChecks}}
+- **Strategy:** {{strategy}}
+- **Migrations:** {{plan.migrationCount}}
+- **Rollback Tested:** {{#if plan.rollbackTested}}Yes{{else}}No{{/if}}
+
+---
 
 ## Migrations
 
 {{#each migrations}}
-### {{version}} - {{description}}
+### {{version}} — {{name}}
 
+**Description:** {{description}}
 **Type:** {{type}}
 **Estimated Duration:** {{estimatedDuration}}
-**Requires Downtime:** {{#if requiresDowntime}}Yes{{else}}No{{/if}}
-**Lock Table:** {{#if lockTable}}Yes{{else}}No{{/if}}
-**Data Loss Risk:** {{dataLossRisk}}
-**Rollback Strategy:** {{rollbackStrategy}}
+**Reversible:** {{#if reversible}}Yes{{else}}No{{/if}}
 
-**Up:**
+#### Up SQL
 ```
-{{up}}
+{{upSql}}
 ```
 
-**Down:**
+#### Down SQL
 ```
-{{down}}
+{{downSql}}
 ```
+
+{{/each}}
 
 ---
 
-{{/each}}
-
 ## Rollback Plan
 
-- **Strategy:** {{rollbackPlan.strategy}}
-- **Backup Location:** {{rollbackPlan.backupLocation}}
-- **Validation Queries:** {{#each rollbackPlan.validationQueries}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+| Setting | Value |
+|-------|-------|
+| Trigger | {{rollbackPlan.trigger}} |
+| Estimated Time | {{rollbackPlan.estimatedTime}} |
 
-## Validation
-
-**Pre-migration Checks:**
-{{#each validation.preMigrationChecks}}
+#### Steps
+{{#each rollbackPlan.steps}}
 - {{this}}
 {{/each}}
 
-**Post-migration Checks:**
-{{#each validation.postMigrationChecks}}
-- {{this}}
-{{/each}}
+**Verification:** {{rollbackPlan.verification}}
 
-**Data Integrity Checks:**
-{{#each validation.dataIntegrityChecks}}
-- {{this}}
-{{/each}}
+---
 
-**Performance Baseline:**
-{{#each validation.performanceBaseline}}
-- {{@key}}: {{this}}
-{{/each}}
+## Testing
 
-## Communication
+| Setting | Value |
+|-------|-------|
+| Strategy | {{testing.strategy}} |
+| Environments | {{#each testing.environments}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Rollback Tested | {{#if testing.rollbackTested}}Yes{{else}}No{{/if}} |
 
-**Stakeholders:**
-{{#each communication.stakeholders}}
-- {{name}} ({{role}}): {{contact}}
-{{/each}}
+---
 
-**Notification Channels:** {{#each communication.notificationChannels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-**Maintenance Window:** {{communication.maintenanceWindow}}
+## Scheduling
+
+| Setting | Value |
+|-------|-------|
+| Maintenance Window | {{scheduling.maintenanceWindow}} |
+| Timezone | {{scheduling.timezone}} |
+| Approval Required | {{#if scheduling.approvalRequired}}Yes{{else}}No{{/if}} |
 
 ---
 
