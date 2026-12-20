@@ -1,92 +1,60 @@
 # Controller Layer Specification
 
 **Controller:** {{controllerName}}
-**Route Prefix:** {{routePrefix}}
+**Base Route:** {{baseRoute}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-## Description
+## Overview
 
-{{description}}
+{{controller.summary}}
 
-{{spec.summary}}
+- **Endpoints:** {{controller.endpointCount}}
+- **Authenticated:** {{#if controller.authenticated}}Yes{{else}}No{{/if}}
+- **Validated:** {{#if controller.validated}}Yes{{else}}No{{/if}}
 
-## Authentication
+---
 
-- **Required:** {{#if authentication.required}}Yes{{else}}No{{/if}}
-- **Roles:** {{#each authentication.roles}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Scopes:** {{#each authentication.scopes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+## Methods
 
-## Endpoints
+{{#each methods}}
+### {{name}} ({{httpMethod}} {{route}})
 
-{{#each endpoints}}
-### {{method.toUpperCase()}} {{path}}
-
-{{summary}}
-
-**Operation ID:** {{operationId}}
-**Service Method:** {{serviceMethod}}
+**Description:** {{description}}
+**Status Code:** {{statusCode}}
 **Request DTO:** {{requestDto}}
 **Response DTO:** {{responseDto}}
 
-**Deprecated:** {{#if deprecated}}Yes{{else}}No{{/if}}
-
-#### Query Parameters
-{{#each queryParams}}
-- {{name}} ({{type}}) - {{#if required}}Required{{else}}Optional{{/if}} - {{description}}
-{{/each}}
-
-#### Path Parameters
-{{#each pathParams}}
-- {{name}} ({{type}}) - {{#if required}}Required{{else}}Optional{{/if}} - {{description}}
-{{/each}}
-
-{{#if bodyParams}}
-#### Body Parameters
-{{#each bodyParams}}
-- {{name}} ({{type}}) - {{#if required}}Required{{else}}Optional{{/if}} - {{description}}
-{{/each}}
-{{/if}}
-
-#### Headers
-{{#each headers}}
-- {{name}} - {{#if required}}Required{{else}}Optional{{/if}} - {{description}}
-{{/each}}
-
-#### Responses
-{{#each responses}}
-- **{{statusCode}}** - {{description}} (DTO: {{dto}})
-{{/each}}
-
-#### Middleware
-{{#each middleware}}
+#### Middlewares
+{{#each middlewares}}
 - {{this}}
+{{/each}}
+
 {{/each}}
 
 ---
 
-{{/each}}
+## Authentication
 
-## Exception Handling
+| Setting | Value |
+|-------|-------|
+| Required | {{#if authentication.required}}Yes{{else}}No{{/if}} |
+| Roles | {{#each authentication.roles}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Scopes | {{#each authentication.scopes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-- **Global:** {{#if exceptionHandling.global}}Yes{{else}}No{{/if}}
-
-**Custom Exceptions:**
-{{#each exceptionHandling.customExceptions}}
-- {{name}} (HTTP {{httpStatus}}): {{message}}
-{{/each}}
+---
 
 ## Validation
 
-- **Enabled:** {{#if validation.enabled}}Yes{{else}}No{{/if}}
-- **Library:** {{validation.library}}
+| Setting | Value |
+|-------|-------|
+| Body | {{#if validation.body}}Enabled{{else}}Disabled{{/if}} |
+| Params | {{#if validation.params}}Enabled{{else}}Disabled{{/if}} |
+| Query | {{#if validation.query}}Enabled{{else}}Disabled{{/if}} |
 
-**Rules:**
-{{#each validation.rules}}
-- {{field}}: {{#each rules}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} - {{message}}
-{{/each}}
+**Error Handler:** {{errorHandler}}
 
 ---
 

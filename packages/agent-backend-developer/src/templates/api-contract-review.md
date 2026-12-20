@@ -1,55 +1,62 @@
 # API Contract Review
 
-**Contract:** {{contractName}}
+**Contract:** {{contractId}}
+**Reviewer:** {{reviewer}}
 **Version:** {{version}}
-**Provider:** {{provider}}
-**Consumer:** {{consumer}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{review.summary}}
 
-- **Total Criteria:** {{review.totalCriteria}}
-- **Passed:** {{review.passed}}
-- **Failed:** {{review.failed}}
-- **Score:** {{review.score}}
-- **Approved:** {{#if approved}}Yes{{else}}No{{/if}}
+- **Changes:** {{review.changeCount}}
+- **Backward Compatible:** {{#if review.backwardCompatible}}Yes{{else}}No{{/if}}
+- **Migration Required:** {{#if review.migrationRequired}}Yes{{else}}No{{/if}}
 
-## Review Criteria
+---
 
-{{#each reviewCriteria}}
+## Changes
+
+{{#each changes}}
+- **{{type}}** on {{endpoint}} ({{description}})
+  - Impact: {{impact}}
+{{/each}}
+
+---
+
+## Compatibility
+
+| Setting | Value |
+|-------|-------|
+| Backward Compatible | {{#if compatibility.backwardCompatible}}Yes{{else}}No{{/if}} |
+| Migration Required | {{#if compatibility.migrationRequired}}Yes{{else}}No{{/if}} |
+
+### Breaking Changes
+{{#each compatibility.breakingChanges}}
 - {{this}}
 {{/each}}
 
-## Findings
+---
 
-{{#each findings}}
-### {{criterion}}
+## Compliance
 
-**Status:** {{status}}
-{{#if endpoint}}
-**Endpoint:** {{endpoint}}
-{{/if}}
-{{description}}
+| Setting | Value |
+|-------|-------|
+| Naming Conventions | {{#if compliance.namingConventions}}Yes{{else}}No{{/if}} |
+| Status Codes | {{#if compliance.statusCodes}}Yes{{else}}No{{/if}} |
+| Error Format | {{#if compliance.errorFormat}}Yes{{else}}No{{/if}} |
+| Versioning | {{#if compliance.versioning}}Yes{{else}}No{{/if}} |
 
-**Recommendation:** {{recommendation}}
+---
 
+## Recommendations
+
+{{#each recommendations}}
+- {{this}}
 {{/each}}
-
-## Breaking Changes
-
-{{#each breakingChanges}}
-### {{version}} - {{changeType}}
-
-{{description}}
-
-**Migration Path:** {{migrationPath}}
-
-{{/each}}
-
-**Reviewer:** {{reviewer}}
 
 ---
 

@@ -1,54 +1,70 @@
 # Filtering & Sorting Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{spec.summary}}
+
+- **Filtering Enabled:** {{#if spec.filteringEnabled}}Yes{{else}}No{{/if}}
+- **Sorting Enabled:** {{#if spec.sortingEnabled}}Yes{{else}}No{{/if}}
+- **Multi Sort:** {{#if spec.multiSort}}Yes{{else}}No{{/if}}
+
+---
 
 ## Filtering
 
-- **Enabled:** {{#if filtering.enabled}}Yes{{else}}No{{/if}}
-- **Strategy:** {{filtering.strategy}}
-- **Logical Operators:** {{#each filtering.logicalOperators}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Nested Filters:** {{#if filtering.nestedFilters}}Yes{{else}}No{{/if}}
-- **Case Insensitive:** {{#if filtering.caseInsensitive}}Yes{{else}}No{{/if}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if filtering.enabled}}Yes{{else}}No{{/if}} |
+| Operators | {{#each filtering.operators}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Logical Operators | {{#each filtering.logicalOperators}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Nested Filters | {{#if filtering.nestedFilters}}Yes{{else}}No{{/if}} |
+| Range Filters | {{#if filtering.rangeFilters}}Yes{{else}}No{{/if}} |
 
-**Operators:**
-{{#each filtering.operators}}
-- {{name}}: {{sql}} - {{description}}
-  - Supported Types: {{#each supportedTypes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/each}}
-
-**Allowed Fields:**
-{{#each filtering.allowedFields}}
-- {{field}} ({{type}}) - Sortable: {{#if sortable}}Yes{{else}}No{{/if}}, Filterable: {{#if filterable}}Yes{{else}}No{{/if}}
-  - Operators: {{#each operators}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/each}}
+---
 
 ## Sorting
 
-- **Enabled:** {{#if sorting.enabled}}Yes{{else}}No{{/if}}
-- **Default Sort By:** {{sorting.defaultSortBy}}
-- **Default Order:** {{sorting.defaultOrder}}
-- **Multi Sort:** {{#if sorting.multiSort}}Yes{{else}}No{{/if}}
-- **Max Sort Fields:** {{sorting.maxSortFields}}
-- **Case Insensitive:** {{#if sorting.caseInsensitive}}Yes{{else}}No{{/if}}
-- **Nulls Position:** {{sorting.nullsPosition}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if sorting.enabled}}Yes{{else}}No{{/if}} |
+| Default Sort | {{sorting.defaultSort}} |
+| Multi Sort | {{#if sorting.multiSort}}Yes{{else}}No{{/if}} |
+| Case Insensitive | {{#if sorting.caseInsensitive}}Yes{{else}}No{{/if}} |
+| Nulls Position | {{sorting.nullsPosition}} |
 
-**Allowed Sort Fields:** {{#each sorting.allowedSortFields}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+---
+
+## Query Parameters
+
+| Param | Value |
+|-------|-------|
+| Filter | {{queryParams.filter}} |
+| Sort | {{queryParams.sort}} |
+| Order | {{queryParams.order}} |
+
+---
+
+## Allowed Fields
+
+{{#each allowedFields}}
+- {{this}}
+{{/each}}
+
+---
 
 ## Performance
 
-**Indexes:**
-{{#each performance.indexes}}
-- {{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} ({{#if unique}}Unique{{else}}Non-unique{{/if}}, {{type}})
-{{/each}}
-
-- **Query Timeout:** {{performance.queryTimeout}}
-- **Max Result Set:** {{performance.maxResultSet}}
+| Setting | Value |
+|-------|-------|
+| Indexes | {{#each performance.indexes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Max Filters | {{performance.maxFilters}} |
+| Timeout | {{performance.timeout}} |
 
 ---
 

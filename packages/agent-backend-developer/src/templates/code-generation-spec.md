@@ -1,76 +1,75 @@
 # Code Generation Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Language:** {{language}}
+**Framework:** {{framework}}
+**Generator:** {{generator}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
 
-- **Tool:** {{tool}}
-- **Source:** {{source}}
-- **Language:** {{spec.language}}
-- **Framework:** {{spec.framework}}
-- **Entity Count:** {{spec.entityCount}}
-- **Total Fields:** {{spec.totalFields}}
-- **Total Relationships:** {{spec.totalRelationships}}
-- **Template Count:** {{spec.templateCount}}
-- **Template Types:** {{#each spec.templateTypes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+{{generation.summary}}
 
-## Output
+- **Language:** {{language}}
+- **Framework:** {{framework}}
+- **Generator:** {{generator}}
+- **Models Generated:** {{#if generation.modelsGenerated}}Yes{{else}}No{{/if}}
+- **APIs Generated:** {{#if generation.apisGenerated}}Yes{{else}}No{{/if}}
 
-- **Directory:** {{output.directory}}
-- **File Pattern:** {{output.filePattern}}
+---
 
-## Entities
+## Configuration
 
-{{#each entities}}
-### {{name}}
+| Setting | Value |
+|-------|-------|
+| Language | {{language}} |
+| Framework | {{framework}} |
+| Generator | {{generator}} |
+| Input Spec | {{inputSpec}} |
+| Output Dir | {{outputDir}} |
 
-**Table:** {{table}}
+### Models
+| Setting | Value |
+|-------|-------|
+| Generate | {{#if models.generate}}Yes{{else}}No{{/if}} |
+| Naming | {{models.naming}} |
+| Visibility | {{models.visibility}} |
 
-**Fields:**
-{{#each fields}}
-- {{name}} ({{type}}) - {{#if nullable}}Nullable{{else}}Not Null{{/if}}{{#if defaultValue} (default: {{defaultValue}}){{/if}}
-{{/each}}
+### APIs
+| Setting | Value |
+|-------|-------|
+| Generate | {{#if apis.generate}}Yes{{else}}No{{/if}} |
+| Client Only | {{#if apis.clientOnly}}Yes{{else}}No{{/if}} |
+| Server Stub | {{#if apis.serverStub}}Yes{{else}}No{{/if}} |
 
-**Relationships:**
-{{#each relationships}}
-- {{type}} → {{target}} (field: {{field}})
-{{/each}}
+### Docs
+| Setting | Value |
+|-------|-------|
+| Generate | {{#if docs.generate}}Yes{{else}}No{{/if}} |
+| Format | {{docs.format}} |
 
-**Indexes:**
-{{#each indexes}}
-- {{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} ({{#if unique}}Unique{{else}}Non-unique{{/if}})
-{{/each}}
-
-**Hooks:**
-{{#each hooks}}
-- {{event}} → {{handler}}
-{{/each}}
-
-{{/each}}
+---
 
 ## Templates
 
 {{#each templates}}
-### {{name}} ({{type}})
-
-- Engine: {{engine}}
-- Output Path: {{outputPath}}
-
-{{/each}}
-
-## Hooks
-
-**Pre-generation:**
-{{#each hooks.preGeneration}}
 - {{this}}
 {{/each}}
 
-**Post-generation:**
-{{#each hooks.postGeneration}}
+---
+
+## Hooks
+
+### Pre-Generate
+{{#each hooks.preGenerate}}
+- {{this}}
+{{/each}}
+
+### Post-Generate
+{{#each hooks.postGenerate}}
 - {{this}}
 {{/each}}
 

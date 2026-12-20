@@ -1,45 +1,69 @@
 # API Versioning Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Current Version:** {{currentVersion}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{versioning.summary}}
 
 - **Strategy:** {{strategy}}
 - **Current Version:** {{currentVersion}}
-- **Supported Versions:** {{#each supportedVersions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Deprecated Versions:** {{#each deprecatedVersions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Backward Compatible:** {{#if compatibility.backwardCompatible}}Yes{{else}}No{{/if}}
-- **Forward Compatible:** {{#if compatibility.forwardCompatible}}Yes{{else}}No{{/if}}
-- **Deprecation Period:** {{compatibility.deprecationPeriod}}
-- **Sunset Policy:** {{compatibility.sunsetPolicy}}
+- **Supported Versions:** {{versioning.supportedVersions}}
+- **Deprecated Versions:** {{versioning.deprecatedVersions}}
 
-## Version Headers
+---
 
-{{#each versionHeaders}}
-- {{name}}: {{value}} - {{description}}
+## Versioning
+
+| Setting | Value |
+|-------|-------|
+| Strategy | {{strategy}} |
+| Current Version | {{currentVersion}} |
+| Version Header | {{versionHeader}} |
+
+### Supported Versions
+{{#each supportedVersions}}
+- {{this}}
 {{/each}}
 
-## Breaking Changes
-
-{{#each breakingChanges}}
-### {{version}} - {{changeType}}
-
-{{description}}
-
-**Migration Path:** {{migrationPath}}
-
+### Deprecated Versions
+{{#each deprecatedVersions}}
+- **{{version}}** — Deprecated: {{deprecationDate}}, Sunset: {{sunsetDate}}
+  - Migration Guide: {{migrationGuide}}
 {{/each}}
 
-## Communication
+---
 
-- **Changelog URL:** {{communication.changelogUrl}}
-- **Migration Guide URL:** {{communication.migrationGuideUrl}}
-- **Notification Channels:** {{#each communication.notificationChannels}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Announcement Lead Time:** {{communication.announcementLeadTime}}
+## Compatibility
+
+| Setting | Value |
+|-------|-------|
+| Backward Compatible | {{#if compatibility.backwardCompatible}}Yes{{else}}No{{/if}} |
+| Breaking Changes Policy | {{compatibility.breakingChangesPolicy}} |
+
+---
+
+## Documentation
+
+| Setting | Value |
+|-------|-------|
+| Per Version | {{#if documentation.perVersion}}Yes{{else}}No{{/if}} |
+| Changelog | {{#if documentation.changelog}}Yes{{else}}No{{/if}} |
+
+---
+
+## Migration
+
+| Setting | Value |
+|-------|-------|
+| Strategy | {{migration.strategy}} |
+| Client Notification | {{migration.clientNotification}} |
+| Support Period | {{migration.supportPeriod}} |
 
 ---
 

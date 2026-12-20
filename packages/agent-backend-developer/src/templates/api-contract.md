@@ -9,81 +9,79 @@
 
 ---
 
+## Overview
+
 {{contract.summary}}
 
-- **Endpoint Count:** {{contract.endpointCount}}
-- **Authentication Required:** {{#if contract.authenticationRequired}}Yes{{else}}No{{/if}}
-- **Rate Limiting Enabled:** {{#if contract.rateLimitingEnabled}}Yes{{else}}No{{/if}}
-- **Versioning Strategy:** {{contract.versioningStrategy}}
-- **Current Version:** {{contract.currentVersion}}
+- **Endpoints:** {{contract.endpointCount}}
+- **Versioned:** {{#if contract.versioned}}Yes{{else}}No{{/if}}
+- **Backward Compatible:** {{#if contract.backwardCompatible}}Yes{{else}}No{{/if}}
+
+---
+
+## Authentication
+
+| Setting | Value |
+|-------|-------|
+| Type | {{authentication.type}} |
+| Header | {{authentication.header}} |
+| Required | {{#if authentication.required}}Yes{{else}}No{{/if}} |
+
+---
 
 ## Endpoints
 
 {{#each endpoints}}
 ### {{method}} {{path}}
 
-**Status Codes:** {{#each statusCodes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+**Description:** {{description}}
 
-**Request Schema:**
-```json
-{{#each (objectPairs requestSchema)}}
-  "{{@key}}": {{this}}
-{{/each}}
-```
+#### Request Schema
+{{requestSchema}}
 
-**Response Schema:**
-```json
-{{#each (objectPairs responseSchema)}}
-  "{{@key}}": {{this}}
-{{/each}}
-```
+#### Response Schema
+{{responseSchema}}
 
-**Headers:**
+#### Headers
 {{#each headers}}
-- {{@key}}: {{this}}
+- **{{@key}}:** {{this}}
+{{/each}}
+
+#### Query Params
+{{#each queryParams}}
+- **{{name}}** ({{type}}){{#if required}} required{{/if}}
 {{/each}}
 
 {{/each}}
 
-## Authentication
-
-- **Required:** {{#if authentication.required}}Yes{{else}}No{{/if}}
-- **Type:** {{authentication.type}}
-- **Header:** {{authentication.header}}
-
-## Rate Limiting
-
-- **Enabled:** {{#if rateLimiting.enabled}}Yes{{else}}No{{/if}}
-- **Requests per Minute:** {{rateLimiting.requestsPerMinute}}
-- **Burst:** {{rateLimiting.burst}}
+---
 
 ## Versioning
 
-- **Strategy:** {{versioning.strategy}}
-- **Current Version:** {{versioning.currentVersion}}
-- **Deprecated Versions:** {{#each versioning.deprecatedVersions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{#if versioning.sunsetDate}}
-- **Sunset Date:** {{versioning.sunsetDate}}
-{{/if}}
+| Setting | Value |
+|-------|-------|
+| Strategy | {{versioning.strategy}} |
+| Current Version | {{versioning.currentVersion}} |
+| Deprecated Versions | {{#each versioning.deprecatedVersions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-## Error Format
+---
 
-- Code: {{errorFormat.code}}
-- Message: {{errorFormat.message}}
-{{#if errorFormat.details}}
-- Details: {{#each (objectPairs errorFormat.details)}}{{@key}}: {{this}} {{/each}}
-{{/if}}
+## Backward Compatibility
 
-## Changelog
+| Setting | Value |
+|-------|-------|
+| Guaranteed | {{#if backwardCompatibility.guaranteed}}Yes{{else}}No{{/if}} |
+| Breaking Changes Policy | {{backwardCompatibility.breakingChangesPolicy}} |
 
-{{#each changelog}}
-### {{version}} ({{date}})
+---
 
-{{#each changes}}
-- {{this}}
-{{/each}}
+## SLA
 
-{{/each}}
+| Setting | Value |
+|-------|-------|
+| Response Time | {{sla.responseTime}} |
+| Availability | {{sla.availability}} |
+| Throughput | {{sla.throughput}} |
 
 ---
 

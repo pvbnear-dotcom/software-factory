@@ -1,63 +1,102 @@
 # Database Schema Review
 
-**Schema:** {{schemaName}}
-**Dialect:** {{dialect}}
-**ORM:** {{orm}}
+**Schema:** {{schemaId}}
+**Reviewer:** {{reviewer}}
+**Database Type:** {{databaseType}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{review.summary}}
 
-- **Total Criteria:** {{review.totalCriteria}}
-- **Passed:** {{review.passed}}
-- **Failed:** {{review.failed}}
-- **Warnings:** {{review.warnings}}
-- **Score:** {{review.score}}
-- **Approved:** {{#if approved}}Yes{{else}}No{{/if}}
+- **Normalization Level:** {{review.normalizationLevel}}
 - **Missing Indexes:** {{review.missingIndexes}}
-- **Missing Foreign Keys:** {{review.missingForeignKeys}}
+- **Redundant Indexes:** {{review.redundantIndexes}}
+- **Missing Constraints:** {{review.missingConstraints}}
 
-## Review Criteria
+---
 
-{{#each reviewCriteria}}
+## Normalization
+
+| Setting | Value |
+|-------|-------|
+| Level | {{normalization.level}} |
+
+### Violations
+{{#each normalization.violations}}
 - {{this}}
 {{/each}}
 
-## Findings
+---
 
-{{#each findings}}
-### {{criterion}}
+## Indexes
 
-**Status:** {{status}}
-{{#if table}}
-**Table:** {{table}}
-{{/if}}
-{{#if column}}
-**Column:** {{column}}
-{{/if}}
-**Severity:** {{severity}}
-{{description}}
+| Setting | Value |
+|-------|-------|
+| Missing | {{#each indexes.missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Redundant | {{#each indexes.redundant}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-**Recommendation:** {{recommendation}}
-
+### Recommendations
+{{#each indexes.recommendations}}
+- {{this}}
 {{/each}}
 
-## Missing Indexes
+---
 
-{{#each indexes}}
-- {{table}} ({{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}) - {{#if missing}}MISSING{{else}}Present{{/if}}
-  - {{recommendation}}
+## Constraints
+
+| Setting | Value |
+|-------|-------|
+| Missing | {{#each constraints.missing}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+| Invalid | {{#each constraints.invalid}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+
+### Recommendations
+{{#each constraints.recommendations}}
+- {{this}}
 {{/each}}
 
-## Missing Foreign Keys
+---
 
-{{#each foreignKeys}}
-- {{table}}.{{column}} → {{referencedTable}}.{{referencedColumn}} - {{#if missing}}MISSING{{else}}Present{{/if}}
+## Data Integrity
+
+| Setting | Value |
+|-------|-------|
+| Orphan Records | {{#if dataIntegrity.orphanRecords}}Yes{{else}}No{{/if}} |
+| Circular References | {{#if dataIntegrity.circularReferences}}Yes{{else}}No{{/if}} |
+
+### Validation Rules
+{{#each dataIntegrity.validationRules}}
+- {{this}}
 {{/each}}
 
-**Reviewer:** {{reviewer}}
+---
+
+## Performance
+
+| Setting | Value |
+|-------|-------|
+| Slow Queries | {{#each performance.slowQueries}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
+
+### Index Recommendations
+{{#each performance.indexRecommendations}}
+- {{this}}
+{{/each}}
+
+### N+1 Risks
+{{#each performance.nPlusOneRisks}}
+- {{this}}
+{{/each}}
+
+---
+
+## Recommendations
+
+{{#each recommendations}}
+- {{this}}
+{{/each}}
 
 ---
 

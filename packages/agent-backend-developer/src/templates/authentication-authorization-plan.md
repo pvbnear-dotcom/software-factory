@@ -6,85 +6,79 @@
 
 ---
 
+## Overview
+
 {{plan.summary}}
+
+- **Strategy:** {{plan.strategy}}
+- **Model:** {{plan.model}}
+- **Roles:** {{plan.roleCount}}
+- **MFA Enabled:** {{#if plan.mfaEnabled}}Yes{{else}}No{{/if}}
+
+---
 
 ## Authentication
 
-**Strategy:** {{authentication.strategy}}
-**Provider:** {{authentication.provider}}
+| Setting | Value |
+|-------|-------|
+| Strategy | {{authentication.strategy}} |
+| Provider | {{authentication.provider}} |
+| Token Expiry | {{authentication.tokenExpiry}} |
+| Refresh Token | {{#if authentication.refreshToken}}Yes{{else}}No{{/if}} |
+| MFA | {{#if authentication.mfa}}Enabled{{else}}Disabled{{/if}} |
 
-**Token:**
-- Type: {{authentication.token.type}}
-- Algorithm: {{authentication.token.algorithm}}
-- Expiration: {{authentication.token.expiration}}
-{{#if authentication.token.refreshExpiration}}
-- Refresh Expiration: {{authentication.token.refreshExpiration}}
-{{/if}}
-- Secret Storage: {{authentication.token.secretStorage}}
-
-**MFA:**
-- Enabled: {{#if authentication.mfa.enabled}}Yes{{else}}No{{/if}}
-- Methods: {{#each authentication.mfa.methods}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Enforcement: {{authentication.mfa.enforcement}}
-
-**Password Policy:**
-- Min Length: {{authentication.passwordPolicy.minLength}}
-- Require Uppercase: {{#if authentication.passwordPolicy.requireUppercase}}Yes{{else}}No{{/if}}
-- Require Lowercase: {{#if authentication.passwordPolicy.requireLowercase}}Yes{{else}}No{{/if}}
-- Require Numbers: {{#if authentication.passwordPolicy.requireNumbers}}Yes{{else}}No{{/if}}
-- Require Symbols: {{#if authentication.passwordPolicy.requireSymbols}}Yes{{else}}No{{/if}}
-- Max Age: {{authentication.passwordPolicy.maxAge}}
-- History: {{authentication.passwordPolicy.history}}
-
-**Lockout:**
-- Max Attempts: {{authentication.lockout.maxAttempts}}
-- Lockout Duration: {{authentication.lockout.lockoutDuration}}
-- Unlock Method: {{authentication.lockout.unlockMethod}}
-
-**Login Endpoints:**
-{{#each authentication.loginEndpoints}}
-- {{method}} {{path}}
+### Login Flow
+{{#each authentication.loginFlow}}
+- {{this}}
 {{/each}}
+
+---
 
 ## Authorization
 
-**Model:** {{authorization.model}}
+| Setting | Value |
+|-------|-------|
+| Model | {{authorization.model}} |
 
-**Roles:**
+### Roles
 {{#each authorization.roles}}
-### {{name}}
-
-{{description}}
-- Permissions: {{#each permissions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{#if inheritsFrom}}
-- Inherits From: {{#each inheritsFrom}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/if}}
-
+- **{{name}}:** {{description}}
+  - Permissions: {{#each permissions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 
-**Resources:**
+### Resources
 {{#each authorization.resources}}
-- {{name}} ({{type}}): {{#each actions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+- **{{name}}:** {{#each actions}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 
-**Policies:**
+### Policies
 {{#each authorization.policies}}
-### {{name}}
-
-- Effect: {{effect}}
-- Principals: {{#each principal}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Actions: {{#each action}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Resources: {{#each resource}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Conditions: {{#each conditions}}{{@key}}: {{this}} {{/each}}
-
+- **{{name}}:** {{condition}} → {{effect}}
 {{/each}}
 
-## Session
+---
 
-- **Enabled:** {{#if session.enabled}}Yes{{else}}No{{/if}}
-- **Store:** {{session.store}}
-- **TTL:** {{session.ttl}}
-- **Rolling Renewal:** {{#if session.rollingRenewal}}Yes{{else}}No{{/if}}
+## Password Policy
+
+| Setting | Value |
+|-------|-------|
+| Min Length | {{passwordPolicy.minLength}} |
+| Require Uppercase | {{#if passwordPolicy.requireUppercase}}Yes{{else}}No{{/if}} |
+| Require Lowercase | {{#if passwordPolicy.requireLowercase}}Yes{{else}}No{{/if}} |
+| Require Numbers | {{#if passwordPolicy.requireNumbers}}Yes{{else}}No{{/if}} |
+| Require Symbols | {{#if passwordPolicy.requireSymbols}}Yes{{else}}No{{/if}} |
+| Expiration (days) | {{passwordPolicy.expirationDays}} |
+| History Count | {{passwordPolicy.historyCount}} |
+
+---
+
+## Session Management
+
+| Setting | Value |
+|-------|-------|
+| Store | {{sessionManagement.store}} |
+| Timeout | {{sessionManagement.timeout}} |
+| Concurrent Sessions | {{sessionManagement.concurrentSessions}} |
 
 ---
 

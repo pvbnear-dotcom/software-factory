@@ -1,57 +1,75 @@
 # Rate Limiting Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Strategy:** {{strategy}}
+**Scope:** {{scope}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{rateLimit.summary}}
 
 - **Strategy:** {{strategy}}
-- **Storage:** {{storage}}
-- **Limit Count:** {{spec.limitCount}}
-- **Total Requests per Window:** {{spec.totalRequestsPerWindow}}
-- **Key Generator:** {{keyGenerator}}
-{{#if customKeyFunction}}
-- **Custom Key Function:** {{customKeyFunction}}
-{{/if}}
-- **Bypass Enabled:** {{#if bypass.enabled}}Yes{{else}}No{{/if}}
+- **Scope:** {{scope}}
+- **Limits:** {{rateLimit.limitCount}}
+- **Distributed:** {{#if rateLimit.distributed}}Yes{{else}}No{{/if}}
 
-## Limits
+---
+
+## Rate Limit Strategies
 
 {{#each limits}}
 ### {{name}}
 
-- Scope: {{scope}}
-- Requests: {{requests}}
-- Window: {{window}}
-- Block Duration: {{blockDuration}}
-- Endpoints: {{#each endpoints}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Methods: {{#each methods}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+| Setting | Value |
+|-------|-------|
+| Requests | {{requests}} |
+| Window (seconds) | {{windowSeconds}} |
+| Scope | {{scope}} |
+| Block Duration | {{blockDuration}} |
 
 {{/each}}
 
+---
+
 ## Response Headers
 
-- **Enabled:** {{#if headers.enabled}}Yes{{else}}No{{/if}}
-- **Limit Header:** {{headers.limitHeader}}
-- **Remaining Header:** {{headers.remainingHeader}}
-- **Reset Header:** {{headers.resetHeader}}
-- **Retry After Header:** {{headers.retryAfterHeader}}
+| Header | Value |
+|--------|-------|
+| Limit | {{headers.limit}} |
+| Remaining | {{headers.remaining}} |
+| Reset | {{headers.reset}} |
+| Retry After | {{headers.retryAfter}} |
 
-## Response
+---
 
-- **Status Code:** {{response.statusCode}}
-- **Format:** {{response.format}}
-- **Body:** {{#each response.body}}{{@key}}: {{this}} {{/each}}
+## Rate Limit Exceeded Response
 
-## Bypass
+| Setting | Value |
+|-------|-------|
+| Status Code | {{response.statusCode}} |
+| Body | {{#each response.body}}- {{@key}}: {{this}}{{/each}} |
 
-- **Enabled:** {{#if bypass.enabled}}Yes{{else}}No{{/if}}
-- **IPs:** {{#each bypass.ips}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **API Keys:** {{#each bypass.apiKeys}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- **Roles:** {{#each bypass.roles}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+---
+
+## Whitelist
+
+{{#each whitelist}}
+- {{this}}
+{{/each}}
+
+---
+
+## Distributed
+
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if distributed.enabled}}Yes{{else}}No{{/if}} |
+| Store | {{distributed.store}} |
+| Sync Interval | {{distributed.syncInterval}} |
 
 ---
 

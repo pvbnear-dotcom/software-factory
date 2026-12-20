@@ -14,7 +14,7 @@
 | 4 | **DevOps** | 🔥 Alta | **Concluído** | 3-4 semanas | Tech Lead |
 | 5 | **QA** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
 | 6 | **Security** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
-| 7 | **Backend Developer** | 🟢 Baixa | Futuro | 4-6 semanas | Tech Lead, DevOps, PM |
+| 7 | **Backend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | Tech Lead, DevOps, PM |
 | 8 | **Frontend Developer** | 🟢 Baixa | Futuro | 4-6 semanas | UX Designer, Tech Lead, PM |
 
 ---
@@ -250,16 +250,41 @@ Segurança proativa: threat modeling, vulnerability assessment, compliance.
 
 ---
 
-## 📋 Fases 7-8: Developer Agents (Futuro, Baixa Prioridade)
+## 📋 Fase 7: Backend Developer (CONCLUÍDO ✅)
 
-> **Nota:** Estes são agentes de *implementação*, não de *design/decisão*. Diferem dos agentes atuais por executarem código real.
+### **Objetivo**
+Agente de *implementação* responsável por desenvolvimento backend, APIs REST/GraphQL, banco de dados relacional e NoSQL, lógica de negócio e camadas de serviço (repository, service, controller).
 
-### **Backend Developer**
-- Domínios: `backend-development`, `api-development`, `database-design`, `business-logic`
-- Travas: ❌ Frontend, ❌ UX, ❌ Infra (exceto DB), ❌ Product decisions
-- Requer: Tech Lead (arch), DevOps (infra), PM (requirements), Security (requirements)
+### **Configuração Base** (implementada em `packages/agent-backend-developer/agent.config.json`)
+- Domínios: `backend-development`, `api-development`, `database-design`
+- Travas HARD: ❌ implement-ui, ❌ configure-infrastructure, ❌ manage-infrastructure, ❌ design-visual, ❌ user-research, ❌ write-adr, ❌ configure-pipeline, ❌ model-threats, ❌ define-testing-strategy e outros
+- Permissões CONTEXTUAIS: review-api-contract, review-database-schema, collaborate-backend-rfc, validate-sql-performance, read-code-for-implementation, audit-backend-implementation
+- Redirecionamentos SUAVE: tech-lead, devops, security, ux-designer, product-manager, qa, frontend-developer
 
-### **Frontend Developer**
+### **Deliverables Implementados (24 templates)**
+- `api-specification`, `database-schema`, `service-layer-spec`, `repository-layer-spec`, `controller-layer-spec`, `dto-spec`, `middleware-spec`, `authentication-authorization-plan`, `error-handling-spec`, `logging-monitoring-spec`, `migration-plan`, `api-contract`, `pagination-spec`, `filtering-sorting-spec`, `api-versioning-spec`, `rate-limiting-spec`, `caching-spec`, `async-processing-spec`, `integration-spec`, `code-generation-spec`, `collaboration-record`, `api-contract-review`, `database-schema-review`, `backend-implementation-audit`
+
+### **Critérios de Aceite (Definition of Done) — Concluído ✅**
+- [x] `packages/agent-backend-developer/` criada
+- [x] `agent.config.json` completo (travas, templates, redirects, approvals)
+- [x] `package.json` com dependências (agents-core, handlebars)
+- [x] `tsconfig.json` estende base com project references
+- [x] `src/agent.ts` extendendo BaseAgent com `buildCompetenceGuard()` e `executeTaskImpl()`
+- [x] `src/templates/` — 24 templates Handlebars-compatible
+- [x] `src/rules/` — validações de domínio
+- [x] `src/tools/` — ferramentas especializadas
+- [x] `src/index.ts` — exports públicos
+- [x] `tests/competence.test.ts` — 159 testes (HARD blocks, SOFT redirects, CONTEXTUAL permissions, templates, approvals)
+- [x] `npm run agents:validate` passa (0 erros)
+- [x] `npm run build` passa (tsc sem erros)
+- [x] `npm run test` passa (159/159)
+
+---
+
+## 📋 Fase 8: Frontend Developer (Futuro, Baixa Prioridade)
+
+> **Nota:** Este é um agente de *implementação*, não de *design/decisão*. Diferem dos agentes atuais por executarem código real.
+
 - Domínios: `frontend-development`, `ui-implementation`, `state-management`
 - Travas: ❌ Backend logic, ❌ Architecture, ❌ UX design (apenas implementa), ❌ Infra
 - Requer: UX Designer (design tokens, specs), Tech Lead (stack, standards), PM (requirements)
@@ -346,9 +371,8 @@ Segurança proativa: threat modeling, vulnerability assessment, compliance.
 8. [x] Testar com OpenCode: `opencode run agent-devops "Crie infrastructure overview para..."` (validado via inicialização direta + health check)
 
 ### **Próximas Semanas**
-- **QA (Fase 5)**: **PRÓXIMO** — Iniciar agora (DevOps validado ✅)
-- **Security (Fase 6)**: Paralelo com QA
-- Developer agents: só após base sólida (PM + Tech Lead + DevOps + QA + Security)
+- **Backend Developer (Fase 7)**: CONCLUÍDO ✅ (implementado e validado)
+- **Frontend Developer (Fase 8)**: **PRÓXIMO** — Iniciar agora (base sólida: PM + Tech Lead + DevOps + QA + Security + Backend)
 
 ---
 
@@ -408,9 +432,10 @@ Segurança proativa: threat modeling, vulnerability assessment, compliance.
 | 0.1.0 | 2026-12-18 | UX Designer, Tech Lead | Foundation release |
 | 0.2.0 | 2026-12-18 | + Product Manager | Product strategy layer — RICE, PRD enterprise, OKRs |
 | 0.3.0 | 2026-12-18 | + DevOps | Infrastructure, deployment, observability, incident response |
-| 0.4.0 | — | + QA | Quality assurance |
-| 0.5.0 | — | + Security | Security posture |
-| 1.0.0 | — | + Backend/Frontend Devs | Implementation agents (opcional) |
+| 0.4.0 | 2026-12-19 | + QA | Quality assurance |
+| 0.5.0 | 2026-12-19 | + Security | Security posture |
+| 0.6.0 | 2026-12-20 | + Backend Developer | Backend implementation agent (APIs, DB, service/repository/controller layers) |
+| 1.0.0 | — | + Frontend Dev | Frontend implementation agent (opcional) |
 
 ---
 
@@ -418,8 +443,8 @@ Segurança proativa: threat modeling, vulnerability assessment, compliance.
 
 | Métrica | Target | Atual |
 |---------|--------|-------|
-| Agentes implementados | 6 (core) | 4 |
-| Cobertura de domínios críticos | 100% | ~65% |
+| Agentes implementados | 7 (6 core + 1 dev) | 7 |
+| Cobertura de domínios críticos | 100% | ~85% |
 | Tempo médio para novo agente | < 3 semanas | ~2 semanas |
 | Taxa de violação de competência (testes) | 0% | 0% |
 | Deliverables por agente | ≥ 5 | 10 (UX), 9 (TL), 8 (PM), 15 (DevOps) |

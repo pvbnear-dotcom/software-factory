@@ -1,7 +1,7 @@
 # Database Schema
 
 **Schema:** {{schemaName}}
-**Dialect:** {{dialect}}
+**Database Type:** {{databaseType}}
 **ORM:** {{orm}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
@@ -12,128 +12,69 @@
 
 {{schema.summary}}
 
-- **Dialect:** {{dialect}}
-- **ORM:** {{orm}}
-- **Table Count:** {{schema.tableCount}}
-- **Total Columns:** {{schema.totalColumns}}
-- **Migration Count:** {{schema.migrationCount}}
+- **Tables:** {{schema.tableCount}}
+- **Relationships:** {{schema.relationshipCount}}
+- **Normalized:** {{#if schema.normalized}}Yes{{else}}No{{/if}}
+
+---
 
 ## Tables
 
 {{#each tables}}
 ### {{name}}
 
-{{description}}
+**Description:** {{description}}
 
-**Columns:**
-
-| Name | Type | Nullable | Unique | Default | Auto Increment | Primary Key | Comment |
-|------|------|----------|--------|---------|----------------|-------------|---------|
+#### Columns
 {{#each columns}}
-| {{name}} | {{type}} | {{#if nullable}}Yes{{else}}No{{/if}} | {{#if unique}}Yes{{else}}No{{/if}} | {{#if defaultValue}}{{defaultValue}}{{else}}-{{/if}} | {{#if autoIncrement}}Yes{{else}}No{{/if}} | {{#if primaryKey}}Yes{{else}}No{{/if}} | {{#if comment}}{{comment}}{{else}}-{{/if}} |
+- **{{name}}** ({{type}}){{#if nullable}} nullable{{else}} not null{{/if}}{{#if unique}} unique{{/if}}{{#if primaryKey}} primary key{{/if}}{{#if autoIncrement}} auto increment{{/if}}{{#if references}} → {{references.table}}.{{references.column}} (onDelete: {{references.onDelete}}){{/if}}{{#if default}} default: {{default}}{{/if}}
 {{/each}}
 
-{{#if foreignKeys}}
-**Foreign Keys:**
-{{#each columns}}
-{{#if foreignKey}}
-- {{name}} → {{foreignKey.table}}.{{foreignKey.column}} (onDelete: {{foreignKey.onDelete}}, onUpdate: {{foreignKey.onUpdate}})
-{{/if}}
-{{/each}}
-{{/if}}
-
-**Indexes:**
+#### Indexes
 {{#each indexes}}
-- {{name}} ({{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}) - {{#if unique}}Unique{{else}}Non-unique{{/if}}{{#if concurrent}} (CONCURRENTLY){{/if}}
+- **{{name}}** on [{{#each columns}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}] ({{type}}){{#if unique}} unique{{/if}}
 {{/each}}
 
-**Constraints:**
+#### Constraints
 {{#each constraints}}
-- {{name}} ({{type}}): {{definition}}
+- **{{name}}** ({{type}}): {{definition}}
+{{/each}}
+
 {{/each}}
 
 ---
 
-{{/each}}
+## Enums
 
-## Views
-
-{{#each views}}
+{{#each enums}}
 ### {{name}}
-
-{{#if materialized}}Materialized View{{else}}View{{/if}}
-
-**Definition:**
-```
-{{definition}}
-```
-
+- {{#each values}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 {{/each}}
 
-## Functions
+---
 
-{{#each functions}}
-### {{name}}
+## Relationships
 
-- Language: {{language}}
-- Returns: {{returns}}
-- Volatility: {{volatility}}
-
-**Definition:**
-```
-{{definition}}
-```
-
+{{#each relationships}}
+- {{fromTable}}.{{fromColumn}} → {{toTable}}.{{toColumn}} ({{type}}) onDelete: {{onDelete}}
 {{/each}}
 
-## Triggers
+---
 
-{{#each triggers}}
-### {{name}}
+## Seeding
 
-- Table: {{table}}
-- Timing: {{timing}}
-- Events: {{#each events}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-- Function: {{function}}
+- **Enabled:** {{#if seeding.enabled}}Yes{{else}}No{{/if}}
+- **Seed Files:** {{#each seeding.seedFiles}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
 
-{{/each}}
-
-## Seeds
-
-{{#each seeds}}
-### {{table}}
-
-{{#each records}}
-- {{this}}
-{{/each}}
-
-{{/each}}
+---
 
 ## Migrations
 
-{{#each migrations}}
-### {{version}} - {{description}}
-
-**Type:** {{type}}
-**Estimated Duration:** {{estimatedDuration}}
-**Requires Downtime:** {{#if requiresDowntime}}Yes{{else}}No{{/if}}
-**Lock Table:** {{#if lockTable}}Yes{{else}}No{{/if}}
-**Data Loss Risk:** {{dataLossRisk}}
-**Rollback Strategy:** {{rollbackStrategy}}
-
-**Up:**
-```
-{{up}}
-```
-
-**Down:**
-```
-{{down}}
-```
-
----
-
-{{/each}}
+| Setting | Value |
+|---------|-------|
+| Strategy | {{migrations.strategy}} |
+| Tool | {{migrations.tool}} |
+| Baseline Version | {{migrations.baselineVersion}} |
 
 ---
 

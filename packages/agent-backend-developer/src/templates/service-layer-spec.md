@@ -7,81 +7,80 @@
 
 ---
 
-## Description
+## Overview
 
-{{description}}
+{{service.summary}}
 
-{{spec.summary}}
+- **Description:** {{description}}
+- **Methods:** {{service.methodCount}}
+- **Business Rules:** {{service.businessRuleCount}}
+- **Transactional:** {{#if service.transactional}}Yes{{else}}No{{/if}}
+
+---
 
 ## Dependencies
 
 {{#each dependencies}}
-### {{name}} ({{type}})
-
-Interface: {{interface}}
-
+- {{this}}
 {{/each}}
+
+---
 
 ## Methods
 
 {{#each methods}}
 ### {{name}}
 
-{{description}}
-
-**Signature:** {{signature}}
+**Description:** {{description}}
 **Return Type:** {{returnType}}
 **Async:** {{#if async}}Yes{{else}}No{{/if}}
-**Transaction:** {{transactions}}
-**Isolation Level:** {{isolationLevel}}
+**Transactional:** {{#if transactions}}Yes{{else}}No{{/if}}
 
-#### Preconditions
-{{#each preConditions}}
-- {{this}}
+#### Parameters
+{{#each parameters}}
+- **{{name}}** ({{type}}){{#if optional}} optional{{/if}}
 {{/each}}
 
-#### Postconditions
-{{#each postConditions}}
-- {{this}}
+**Error Handling:** {{errorHandling}}
+
 {{/each}}
 
-#### Exceptions
-{{#each exceptions}}
-- **{{code}}** (HTTP {{httpStatus}}): {{message}}
-{{/each}}
+---
 
-#### Business Rules
+## Business Rules
+
 {{#each businessRules}}
+- **{{id}}:** {{description}}
+  - Condition: {{condition}}
+  - Action: {{action}}
+{{/each}}
+
+---
+
+## DTOs
+
+| DTO | Value |
+|-----|-------|
+| Input | {{dtoIn}} |
+| Output | {{dtoOut}} |
+
+---
+
+## Events
+
+{{#each events}}
 - {{this}}
 {{/each}}
 
 ---
 
-{{/each}}
-
-## DTO Mappings
-
-{{#each dtoMappings}}
-- {{from}} → {{to}}: {{mappingLogic}}
-{{/each}}
-
-## Events
-
-{{#each events}}
-### {{name}}
-
-- Topic: {{topic}}
-- Publish On: {{publishOn}}
-- Payload: {{#each payload}}{{@key}}: {{this}}{{/each}}
-
-{{/each}}
-
 ## Caching
 
-- **Enabled:** {{#if caching.enabled}}Yes{{else}}No{{/if}}
-- **Strategy:** {{caching.strategy}}
-- **TTL:** {{caching.ttl}}s
-- **Key Pattern:** {{caching.keyPattern}}
+| Setting | Value |
+|-------|-------|
+| Enabled | {{#if caching.enabled}}Yes{{else}}No{{/if}} |
+| TTL (seconds) | {{caching.ttlSeconds}} |
+| Strategy | {{caching.strategy}} |
 
 ---
 

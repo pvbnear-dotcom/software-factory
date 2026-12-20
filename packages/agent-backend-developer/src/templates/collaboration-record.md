@@ -7,29 +7,50 @@
 
 ---
 
-{{collaboration.summary}}
-
 ## Context
 
 {{context}}
 
+---
+
 ## Questions
 
 {{#each questions}}
-- {{this}}
+{{@index}}. {{this}}
+
 {{/each}}
+
+---
 
 ## Proposed Solution
 
 {{proposedSolution}}
 
-## Artifacts Shared
+---
 
-{{#each artifacts}}
-- {{this}}
+## Collaboration Summary
+
+- **Topic:** {{collaboration.topic}}
+- **Target Agent:** {{collaboration.targetAgent}}
+- **Questions Asked:** {{collaboration.questionsAsked}}
+- **Proposed Solution:** {{collaboration.proposedSolution}}
+- **Outcome:** {{collaboration.outcome}}
+
+---
+
+## Next Steps
+
+{{#each collaboration.nextSteps}}
+- [ ] {{this}}
 {{/each}}
 
-**Outcome:** {{collaboration.outcome}}
+---
+
+## Response Tracking
+
+| Date | From | Response | Action Required |
+|------|------|----------|-----------------|
+| | | | |
 
 ---
 

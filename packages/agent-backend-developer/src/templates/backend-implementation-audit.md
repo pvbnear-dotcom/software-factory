@@ -1,21 +1,21 @@
 # Backend Implementation Audit
 
-**Language:** {{language}}
-**Framework:** {{framework}}
+**Audit:** {{auditId}}
+**Auditor:** {{auditor}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
+## Overview
+
 {{audit.summary}}
 
-- **Total Files:** {{metrics.totalFiles}}
-- **Total Lines:** {{metrics.totalLines}}
-- **Endpoints Count:** {{metrics.endpointsCount}}
-- **Database Queries Count:** {{metrics.databaseQueriesCount}}
-- **External API Calls Count:** {{metrics.externalApiCallsCount}}
-- **Security Issues:** {{metrics.securityIssues}}
-- **Performance Issues:** {{metrics.performanceIssues}}
+- **Total Findings:** {{audit.totalFindings}}
+- **Code Quality Score:** {{audit.codeQualityScore}}
+- **Open Findings:** {{audit.openFindings}}
+
+---
 
 ## Scope
 
@@ -23,32 +23,44 @@
 - {{this}}
 {{/each}}
 
-## Findings by Severity
-
-{{#each audit.bySeverity}}
-- {{@key}}: {{this}}
-{{/each}}
+---
 
 ## Findings
 
 {{#each findings}}
-### {{id}} - {{category}}
+### {{id}} — {{title}}
 
-**File:** {{file}}{{#if line}} (line {{line}}){{/if}}
 **Severity:** {{severity}}
-{{description}}
+**Category:** {{category}}
+**Status:** {{status}}
+
+**Description:** {{description}}
+
+**Location:** {{file}}:{{line}}
 
 **Recommendation:** {{recommendation}}
 
-{{#if codeSnippet}}
-**Code Snippet:**
-```
-{{codeSnippet}}
-```
-{{/if}}
-
 **Reference:** {{reference}}
 
+{{/each}}
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total Findings | {{summary.totalFindings}} |
+| Code Quality Score | {{summary.codeQualityScore}} |
+
+### By Severity
+{{#each summary.bySeverity}}
+- **{{@key}}:** {{this}}
+{{/each}}
+
+### By Category
+{{#each summary.byCategory}}
+- **{{@key}}:** {{this}}
 {{/each}}
 
 ---

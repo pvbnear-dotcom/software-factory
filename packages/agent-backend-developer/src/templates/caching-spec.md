@@ -1,62 +1,64 @@
 # Caching Specification
 
-**Project:** {{specName}}
+**Spec:** {{specName}}
+**Strategy:** {{strategy}}
+**Provider:** {{provider}}
 **Project ID:** {{projectId}}
 **Generated:** {{timestamp}}
 
 ---
 
-{{spec.summary}}
+## Overview
+
+{{cache.summary}}
 
 - **Strategy:** {{strategy}}
 - **Provider:** {{provider}}
-- **TTL:** {{ttl}}s
-- **Key Pattern:** {{keyPattern}}
-- **Key Prefix:** {{keyPrefix}}
-- **Serialization:** {{serialization}}
+- **Default TTL:** {{cache.defaultTtl}}
+- **Eviction Policy:** {{cache.evictionPolicy}}
 
-**Compression:**
-- **Enabled:** {{#if compression.enabled}}Yes{{else}}No{{/if}}
-- **Algorithm:** {{compression.algorithm}}
-- **Threshold:** {{compression.threshold}}
+---
 
-**Eviction:**
-- **Policy:** {{eviction.policy}}
-- **Max Size:** {{eviction.maxSize}}
-- **Max Items:** {{eviction.maxItems}}
+## Caching
 
-**Hit Rate Target:** {{monitoring.hitRateTarget}}
-**Miss Rate Target:** {{monitoring.missRateTarget}}
+| Setting | Value |
+|-------|-------|
+| Strategy | {{strategy}} |
+| Provider | {{provider}} |
+| Serialization | {{serialization}} |
 
-## Cache Layers
-
-{{#each cacheLayers}}
-### {{name}}
-
-- Provider: {{provider}}
-- TTL: {{ttl}}s
-- Scope: {{scope}}
-- Invalidation: {{invalidation}}
-
+### TTL
+| Key | Value |
+|-----|-------|
+| Default | {{ttl.default}} |
+{{#each ttl.perKey}}
+| {{@key}} | {{this}} |
 {{/each}}
 
-## Cache Invalidation
+### Keys
+| Setting | Value |
+|-------|-------|
+| Pattern | {{keys.pattern}} |
+| Versioning | {{#if keys.versioning}}Yes{{else}}No{{/if}} |
+| Invalidation | {{#each keys.invalidation}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} |
 
-**Strategies:**
-{{#each cacheInvalidation.strategies}}
-- {{name}}: {{trigger}} → {{#each targets}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/each}}
+### Eviction
+| Setting | Value |
+|-------|-------|
+| Policy | {{eviction.policy}} |
+| Max Memory | {{eviction.maxMemory}} |
+| Max Items | {{eviction.maxItems}} |
 
-**Events:**
-{{#each cacheInvalidation.events}}
-- {{name}} → {{#each targetCaches}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
-{{/each}}
+---
 
-## Monitoring Alerts
+## Monitoring
 
-{{#each monitoring.alerts}}
-- {{name}}: {{condition}} (Severity: {{severity}})
-{{/each}}
+| Setting | Value |
+|-------|-------|
+| Hit Rate | {{#if monitoring.hitRate}}Yes{{else}}No{{/if}} |
+| Miss Rate | {{#if monitoring.missRate}}Yes{{else}}No{{/if}} |
+| Evictions | {{#if monitoring.evictions}}Yes{{else}}No{{/if}} |
+| Memory Usage | {{#if monitoring.memoryUsage}}Yes{{else}}No{{/if}} |
 
 ---
 
