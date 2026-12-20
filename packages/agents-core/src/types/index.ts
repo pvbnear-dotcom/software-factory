@@ -71,6 +71,8 @@ export const DomainSchema = z.enum([
   // Developers (futuro)
   "backend-development",
   "frontend-development",
+  "ui-implementation",
+  "state-management",
   "api-development",
   "database-design",
 ]);
@@ -468,6 +470,8 @@ export const DOMAIN_TO_AGENT: Record<Domain, AgentId> = {
 
   "backend-development": "backend-developer",
   "frontend-development": "frontend-developer",
+  "ui-implementation": "frontend-developer",
+  "state-management": "frontend-developer",
   "api-development": "backend-developer",
   "database-design": "backend-developer",
 } as const;

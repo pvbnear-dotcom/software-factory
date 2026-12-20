@@ -15,7 +15,7 @@
 | 5 | **QA** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
 | 6 | **Security** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
 | 7 | **Backend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | Tech Lead, DevOps, PM |
-| 8 | **Frontend Developer** | 🟢 Baixa | Futuro | 4-6 semanas | UX Designer, Tech Lead, PM |
+| 8 | **Frontend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | UX Designer, Tech Lead, PM |
 
 ---
 
@@ -281,13 +281,34 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 ---
 
-## 📋 Fase 8: Frontend Developer (Futuro, Baixa Prioridade)
+## 📋 Fase 8: Frontend Developer (Concluído ✅)
 
 > **Nota:** Este é um agente de *implementação*, não de *design/decisão*. Diferem dos agentes atuais por executarem código real.
 
 - Domínios: `frontend-development`, `ui-implementation`, `state-management`
-- Travas: ❌ Backend logic, ❌ Architecture, ❌ UX design (apenas implementa), ❌ Infra
-- Requer: UX Designer (design tokens, specs), Tech Lead (stack, standards), PM (requirements)
+- Travas HARD: ❌ implement-api, ❌ implement-business-logic, ❌ configure-infrastructure, ❌ manage-infrastructure, ❌ define-database-schema, ❌ define-api-contracts, ❌ design-visual, ❌ define-colors, ❌ define-typography, ❌ create-wireframes, ❌ user-research, ❌ define-personas, ❌ write-ux-copy, ❌ create-mockups, ❌ define-design-tokens, ❌ prioritize-backlog, ❌ manage-stakeholders, ❌ define-kpis, ❌ plan-roadmap, ❌ write-adr, ❌ define-coding-standards, ❌ configure-pipeline, ❌ model-threats, ❌ define-testing-strategy
+- Permissões CONTEXTUAIS: review-component-design, review-ui-implementation, collaborate-frontend-rfc, validate-css-performance, read-code-for-implementation, audit-frontend-implementation
+- Redirecionamentos SUAVE: tech-lead, devops, security, ux-designer, product-manager, qa, backend-developer
+- Requer: UX Designer (design tokens, specs), Tech Lead (stack, standards), PM (requirements), Backend Developer (contratos de API), QA (estratégia de testes)
+
+**Deliverables Implementados (15 templates):**
+- component-spec, page-spec, layout-spec, design-tokens-implementation, state-management-spec, routing-spec, form-spec, api-integration-spec, frontend-performance-spec, accessibility-implementation-spec, frontend-testing-spec, build-config-spec, collaboration-record, component-design-review, frontend-implementation-audit
+
+**Critérios de Aceite (Definition of Done) — Concluído ✅:**
+- [x] `packages/agent-frontend-developer/` criada
+- [x] `agent.config.json` completo (travas, templates, redirects, approvals)
+- [x] `package.json` com dependências (agents-core, handlebars)
+- [x] `tsconfig.json` estende base com project references
+- [x] `src/agent.ts` extendendo BaseAgent com `buildCompetenceGuard()` e `executeTaskImpl()`
+- [x] `src/templates/` — 15 templates Handlebars-compatible
+- [x] `src/rules/` — validações de domínio
+- [x] `src/tools/` — ferramentas especializadas
+- [x] `src/index.ts` — exports públicos
+- [x] `tests/competence.test.ts` — testes de travas HARD/SOFT/CONTEXTUAL, templates, approvals
+- [x] `npm run agents:validate` passa (0 erros)
+- [x] `npm run build` passa (tsc sem erros)
+- [x] `npm run test` passa (todos os testes de competência)
+- [x] Documentado em `agents.md` (seção "Agentes Implementados")
 
 ---
 
@@ -372,7 +393,8 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 ### **Próximas Semanas**
 - **Backend Developer (Fase 7)**: CONCLUÍDO ✅ (implementado e validado)
-- **Frontend Developer (Fase 8)**: **PRÓXIMO** — Iniciar agora (base sólida: PM + Tech Lead + DevOps + QA + Security + Backend)
+- **Frontend Developer (Fase 8)**: CONCLUÍDO ✅ (implementado e validado)
+- Todos os 8 agentes do roadmap estão agora implementados
 
 ---
 
@@ -435,7 +457,8 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 | 0.4.0 | 2026-12-19 | + QA | Quality assurance |
 | 0.5.0 | 2026-12-19 | + Security | Security posture |
 | 0.6.0 | 2026-12-20 | + Backend Developer | Backend implementation agent (APIs, DB, service/repository/controller layers) |
-| 1.0.0 | — | + Frontend Dev | Frontend implementation agent (opcional) |
+| 0.7.0 | 2026-12-20 | + Frontend Developer | Frontend implementation agent (componentes, estado, rotas, APIs, performance, acessibilidade, testes, build) |
+| 1.0.0 | — | — | Todos os 8 agentes do roadmap implementados |
 
 ---
 
@@ -443,7 +466,7 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 | Métrica | Target | Atual |
 |---------|--------|-------|
-| Agentes implementados | 7 (6 core + 1 dev) | 7 |
+| Agentes implementados | 8 (6 core + 2 dev) | 8 |
 | Cobertura de domínios críticos | 100% | ~85% |
 | Tempo médio para novo agente | < 3 semanas | ~2 semanas |
 | Taxa de violação de competência (testes) | 0% | 0% |
