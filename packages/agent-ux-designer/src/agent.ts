@@ -81,7 +81,7 @@ const UX_DESIGNER_GUARD: CompetenceGuard = {
     "design-system-spec",
     "component-spec",
     "accessibility-audit",
-    "design-tokens",
+    "design-tokens-doc",
     "user-flow",
     "journey-map",
     "heuristic-evaluation",
@@ -89,7 +89,7 @@ const UX_DESIGNER_GUARD: CompetenceGuard = {
   requiredApprovals: {
     "design-system-spec": ["tech-lead"],
     "component-spec": ["tech-lead"],
-    "design-tokens": ["tech-lead"],
+    "design-tokens-doc": ["tech-lead"],
     "accessibility-audit": [],
   },
 };
@@ -865,5 +865,7 @@ export class UXDesignerAgent extends BaseAgent {
 export function createUXDesignerAgent(): UXDesignerAgent {
   return new UXDesignerAgent();
 }
+
+export { UX_DESIGNER_GUARD };
 
 export default UXDesignerAgent;
