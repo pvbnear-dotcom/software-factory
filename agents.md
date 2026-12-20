@@ -60,7 +60,7 @@ software-factory/
 │   │   │   └── tests/
 │   │   ├── agent.config.json
 │   │   └── package.json
-│   ├── agent-qa/              # Agente QA (futuro)
+│   ├── agent-qa/              # Agente QA ✅ Implementado
 │   └── agent-security/        # Agente Security (futuro)
 ├── scripts/
 │   └── validate-agents.js    # Validação de integridade dos agentes
@@ -194,6 +194,83 @@ export function validateCompetence(
 **Configuração:** `packages/agent-devops/agent.config.json`
 **Templates:** `packages/agent-devops/src/templates/` (10 templates)
 **Testes:** `packages/agent-devops/tests/competence.test.ts`
+
+---
+
+### 5. QA (`agent-qa`)
+
+**Domínio:** Planejamento de testes, automação de testes (unit, integration, e2e), quality gates, análise de defeitos, garantia de qualidade
+
+**Competências Permitidas:**
+- Test Strategy & Planning (pirâmide de testes, risk-based testing)
+- Test Plan & Test Cases (Gherkin, traceabilidade requisitos ↔ testes)
+- Test Automation (unit, integration, e2e, contract, performance, security)
+- Quality Gates Configuration (cobertura, mutação, flakiness, performance, segurança)
+- Defect Analysis (escape rate, detection phase, root cause, trends)
+- Flakiness Management (detection, quarantine, prevention)
+- Test Coverage & Mutation Testing (Stryker, thresholds)
+- CI/CD Integration (pipeline stages, quality gates, reporting)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Product decisions (→ Product Manager)
+- ❌ UX/UI design (→ UX Designer)
+- ❌ Application code implementation (→ Developers)
+- ❌ Database schema design (→ Tech Lead/Backend Developer)
+- ❌ API contract definition (→ Tech Lead/Backend Developer)
+- ❌ Architecture decisions (→ Tech Lead)
+- ❌ Coding standards (→ Tech Lead)
+- ❌ Infrastructure/Deployment (→ DevOps)
+- ❌ Security implementation (→ Security)
+- ❌ Threat modeling (→ Security)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Architecture decisions → Tech Lead
+- ⚠️ Tech stack selection → Tech Lead
+- ⚠️ Code standards → Tech Lead
+- ⚠️ CI/CD configuration → DevOps
+- ⚠️ Deployment strategy → DevOps
+- ⚠️ Monitoring setup → DevOps
+- ⚠️ Incident response → DevOps
+- ⚠️ Security requirements → Security
+- ⚠️ Threat modeling → Security
+- ⚠️ Vulnerability assessment → Security
+- ⚠️ Compliance audit → Security
+- ⚠️ UX design → UX Designer
+- ⚠️ User research → UX Designer
+- ⚠️ Product prioritization → Product Manager
+- ⚠️ Requirements gathering → Product Manager
+- ⚠️ Database design → Backend Developer
+- ⚠️ API design → Backend Developer
+- ⚠️ Backend implementation → Backend Developer
+- ⚠️ Frontend implementation → Frontend Developer
+
+**Permissões CONTEXTUAIS:**
+- ✅ Revisar planos de teste para validar viabilidade e cobertura (testability-assessment-only)
+- ✅ Colaborar em RFCs de automação de testes (framework-selection-only, ci-integration-focus)
+- ✅ Validar e definir critérios de quality gates (gate-criteria-only, threshold-definition-only)
+- ✅ Ler código de aplicação para desenhar casos de teste (read-only, test-case-design-only)
+- ✅ Auditar código de testes para qualidade e flakiness (read-only, test-code-quality-only)
+
+**Deliverables Padrão:**
+- `test-strategy.md` — Estratégia de testes (pirâmide, ferramentas, ambientes, risk-based)
+- `test-plan.md` — Plano de testes por release (escopo, cronograma, riscos, critérios de saída)
+- `test-cases.md` — Casos de teste em Gherkin com traceabilidade
+- `test-automation-plan.md` — Arquitetura de automação (frameworks, patterns, CI, manutenção)
+- `unit-test-spec.md` — Specs de testes unitários por módulo
+- `integration-test-spec.md` — Specs de testes de integração (contratos, dados, ambiente)
+- `e2e-test-spec.md` — Specs de testes E2E (journeys, browsers, devices, page objects)
+- `performance-test-plan.md` — Cenários de carga, stress, soak, spike
+- `security-test-plan.md` — SAST, DAST, SCA, secrets, container, penetration
+- `quality-gates-config.yaml` — Configuração de gates (cobertura, mutação, performance, segurança)
+- `test-report.md` — Relatório de execução por release
+- `defect-analysis.md` — Análise de defeitos (escape rate, root cause, trends)
+- `flakiness-report.md` — Relatório de flakiness com ações de correção
+- `test-coverage-report.md` — Cobertura por módulo com recomendações
+- `mutation-test-report.md` — Mutation score com mutantes sobreviventes
+
+**Configuração:** `packages/agent-qa/agent.config.json`
+**Templates:** `packages/agent-qa/src/templates/` (19 templates)
+**Testes:** `packages/agent-qa/tests/competence.test.ts`
 
 **Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas (OKRs/KPIs), stakeholder management
 
@@ -332,7 +409,7 @@ export function validateCompetence(
 1. USER REQUEST
    │
    ▼
-2. PRODUCT MANAGER (futuro) → Product Requirements Document (PRD)
+2. PRODUCT MANAGER → Product Requirements Document (PRD)
    │
    ▼
 3. UX DESIGNER → Research, Personas, Wireframes, Design System Spec
@@ -342,10 +419,10 @@ export function validateCompetence(
    │
    ▼
 5. PARALELO:
-   ├── DEVOPS (futuro) → Infra, CI/CD, Environments
+   ├── DEVOPS → Infra, CI/CD, Environments
    ├── BACKEND DEVS (futuro) → API, Database, Business Logic
    ├── FRONTEND DEVS (futuro) → UI Implementation (seguindo Design System)
-   └── QA (futuro) → Test Plans, Test Cases
+   └── QA → Test Strategy, Test Plans, Test Cases, Automation
    │
    ▼
 6. INTEGRATION & VALIDATION
@@ -615,4 +692,4 @@ opencode agent config ux-designer
 ---
 
 *Documento vivo - Atualizado a cada novo agente ou mudança de arquitetura.*
-*Última atualização: 2026-12-18*
+*Última atualização: 2026-12-19*
