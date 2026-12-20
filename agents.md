@@ -417,6 +417,85 @@ export function validateCompetence(
 **Templates:** `packages/agent-backend-developer/src/templates/` (24 templates)
 **Testes:** `packages/agent-backend-developer/tests/competence.test.ts` (159 testes)
 
+---
+
+### 8. Frontend Developer (`agent-frontend-developer`) ✅ Implementado
+
+**Domínio:** Implementação frontend, interfaces de usuário, gerenciamento de estado e integração com APIs do lado do cliente
+
+**Competências Permitidas:**
+- UI Implementation (componentes, páginas, layouts, rotas responsivas)
+- State Management (Zustand, Redux, Context, Recoil, Pinia, Vuex)
+- Frontend Development (frameworks React, Vue, Angular, Svelte)
+- API Integration (lado cliente: axios, fetch, SWR, React Query, GraphQL clients)
+- Formulários e Validação (React Hook Form, Formik, Zod, Yup)
+- Design Tokens Implementation (CSS variáveis, SCSS, theming)
+- Acessibilidade (WCAG A/AA/AAA, ARIA, HTML semântico, navegação por teclado)
+- Performance Frontend (Core Web Vitals, bundle size, code splitting, lazy loading)
+- Testes Frontend (vitest, Jest, Playwright, Cypress, React Testing Library)
+- Build Configuration (Vite, Webpack, Esbuild, Rollup)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Product decisions (→ Product Manager)
+- ❌ UX/UI design (→ UX Designer)
+- ❌ Application code implementation — backend (→ Backend Developer)
+- ❌ Database schema design (→ Tech Lead/Backend Developer)
+- ❌ API contract definition (→ Tech Lead/Backend Developer)
+- ❌ Architecture decisions (→ Tech Lead)
+- ❌ Coding standards (→ Tech Lead)
+- ❌ Testing strategy (→ QA/Tech Lead)
+- ❌ Infrastructure/Deployment (→ DevOps)
+- ❌ Security implementation (→ Security)
+- ❌ Threat modeling (→ Security)
+- ❌ Design visual (cores, tipografia, wireframes) (→ UX Designer)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Architecture decisions → Tech Lead
+- ⚠️ Tech stack selection → Tech Lead
+- ⚠️ CI/CD configuration → DevOps
+- ⚠️ Deployment strategy → DevOps
+- ⚠️ Security requirements → Security
+- ⚠️ Threat modeling → Security
+- ⚠️ Compliance audit → Security
+- ⚠️ UX design → UX Designer
+- ⚠️ Product prioritization → Product Manager
+- ⚠️ Requirements gathering → Product Manager
+- ⚠️ Testing strategy → QA
+- ⚠️ Test automation → QA
+- ⚠️ Quality gates → QA
+- ⚠️ API design → Backend Developer
+- ⚠️ Backend implementation → Backend Developer
+- ⚠️ Database design → Backend Developer
+
+**Permissões CONTEXTUAIS:**
+- ✅ Revisar design de componentes (design-fidelity-only, no-visual-decisions, accessibility-focus)
+- ✅ Revisar implementação de UI (code-quality-only, responsive-design-only)
+- ✅ Colaborar em RFCs de frontend (implementation-feasibility-only)
+- ✅ Validar performance de CSS e bundle (style-analysis-only, bundle-size-focus)
+- ✅ Ler código para contexto de implementação (read-only, implementation-context-only)
+- ✅ Auditar implementação frontend (read-only, code-quality-only, report-findings-only)
+
+**Deliverables Padrão:**
+- `component-spec.md` — Especificação de componentes (atomic/molecular/organism/template/page)
+- `page-spec.md` — Especificação de páginas/telas (rotas, seções, SEO, responsividade)
+- `layout-spec.md` — Especificação de layout (breakpoints, grid, navegação, rodapé)
+- `design-tokens-implementation.md` — Implementação de design tokens (cores, tipografia, spacing, temas)
+- `state-management-spec.md` — Especificação de gerenciamento de estado (slices, persistência, middleware)
+- `routing-spec.md` — Especificação de roteamento (rotas, guards, redirecionamentos, 404)
+- `form-spec.md` — Especificação de formulários (validação, campos, submissão, layout)
+- `api-integration-spec.md` — Especificação de integração com APIs (endpoints, autenticação, cache, tratamento de erros)
+- `frontend-performance-spec.md` — Especificação de performance (Core Web Vitals, bundle, imagens, fontes, cache)
+- `accessibility-implementation-spec.md` — Especificação de acessibilidade (WCAG, ARIA, teclado, cor, foco, leitor de tela)
+- `frontend-testing-spec.md` — Especificação de testes frontend (unit, integration, e2e, snapshot, acessibilidade)
+- `build-config-spec.md` — Especificação de configuração de build (bundler, entry points, otimização, dev server)
+- `collaboration-record.md` — Registro de colaboração entre agentes
+- `component-design-review.md` — Revisão de design de componente vs spec UX
+- `frontend-implementation-audit.md` — Auditoria de implementação frontend
+
+**Configuração:** `packages/agent-frontend-developer/agent.config.json`
+**Templates:** `packages/agent-frontend-developer/src/templates/` (15 templates)
+**Testes:** `packages/agent-frontend-developer/tests/competence.test.ts`
+
 **Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas (OKRs/KPIs), stakeholder management
 
 **Competências Permitidas:**
@@ -565,8 +644,8 @@ export function validateCompetence(
    ▼
 5. PARALELO:
    ├── DEVOPS → Infra, CI/CD, Environments
-   ├── BACKEND DEVS (futuro) → API, Database, Business Logic
-   ├── FRONTEND DEVS (futuro) → UI Implementation (seguindo Design System)
+   ├── BACKEND DEVS → API, Database, Business Logic
+   ├── FRONTEND DEVS → UI Implementation (seguindo Design System)
    └── QA → Test Strategy, Test Plans, Test Cases, Automation
    │
    ▼
@@ -837,4 +916,4 @@ opencode agent config ux-designer
 ---
 
 *Documento vivo - Atualizado a cada novo agente ou mudança de arquitetura.*
-*Última atualização: 2026-12-19*
+*Última atualização: 2026-12-20*

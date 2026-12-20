@@ -467,6 +467,8 @@ export abstract class BaseAgent implements IAgent {
       // Developer domains
       "backend-development": "implementation",
       "frontend-development": "implementation",
+      "ui-implementation": "implementation",
+      "state-management": "implementation",
       "api-development": "implementation",
       "database-design": "architecture",
     };
