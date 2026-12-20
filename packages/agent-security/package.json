@@ -1,0 +1,27 @@
+{
+  "name": "@software-factory/agent-security",
+  "version": "1.0.0",
+  "description": "Security Agent - Especialista em modelagem de ameaças, avaliação de vulnerabilidades, compliance e hardening de segurança",
+  "main": "dist/agent.js",
+  "types": "dist/agent.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@software-factory/agents-core": "workspace:*",
+    "handlebars": "^4.7.8"
+  },
+  "devDependencies": {
+    "@types/handlebars": "^4.1.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

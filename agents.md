@@ -61,7 +61,7 @@ software-factory/
 │   │   ├── agent.config.json
 │   │   └── package.json
 │   ├── agent-qa/              # Agente QA ✅ Implementado
-│   └── agent-security/        # Agente Security (futuro)
+│   └── agent-security/        # Agente Security ✅ Implementado
 ├── scripts/
 │   └── validate-agents.js    # Validação de integridade dos agentes
 └── .github/
@@ -271,6 +271,68 @@ export function validateCompetence(
 **Configuração:** `packages/agent-qa/agent.config.json`
 **Templates:** `packages/agent-qa/src/templates/` (19 templates)
 **Testes:** `packages/agent-qa/tests/competence.test.ts`
+
+---
+
+### 6. Security (`agent-security`) ✅ Implementado
+
+**Domínio:** Segurança de aplicações, modelagem de ameaças, avaliação de vulnerabilidades, compliance e hardening de infraestrutura
+
+**Competências Permitidas:**
+- Threat Modeling (STRIDE, PASTA, Attack Trees, OWASP Top 10, OWASP ASVS)
+- Vulnerability Assessment (SAST, DAST, SCA, Container Scanning, Secrets Detection)
+- Compliance (LGPD, GDPR, ISO 27001, SOC2, PCI-DSS, HIPAA, NIST CSF)
+- Security Auditing (code review, architecture review, configuration baseline)
+- Security Hardening (CIS benchmarks, network policies, secrets management)
+- Penetration Test Planning (scoping, rules of engagement, reporting)
+- Shift-Left Security (SAST/DAST in CI/CD, security gates)
+
+**Travas HARD (Bloqueadas):**
+- ❌ Product decisions (→ Product Manager)
+- ❌ UX/UI design (→ UX Designer)
+- ❌ Application code implementation (→ Developers)
+- ❌ Database schema design (→ Tech Lead/Backend Developer)
+- ❌ API contract definition (→ Tech Lead/Backend Developer)
+- ❌ Architecture decisions (→ Tech Lead)
+- ❌ Coding standards (→ Tech Lead)
+- ❌ Infrastructure/Deployment (→ DevOps)
+- ❌ Testing strategy (→ Tech Lead)
+- ❌ CI/CD configuration (→ DevOps)
+
+**Travas SOFT (Aviso + Redirecionamento):**
+- ⚠️ Architecture decisions → Tech Lead
+- ⚠️ Tech stack selection → Tech Lead
+- ⚠️ Code standards → Tech Lead
+- ⚠️ CI/CD configuration → DevOps
+- ⚠️ Deployment strategy → DevOps
+- ⚠️ Infrastructure provisioning → DevOps
+- ⚠️ Product decisions → Product Manager
+- ⚠️ Backlog prioritization → Product Manager
+- ⚠️ UX design → UX Designer
+- ⚠️ User research → UX Designer
+- ⚠️ Test planning/automation → QA
+- ⚠️ Backend implementation → Backend Developer
+- ⚠️ Frontend implementation → Frontend Developer
+
+**Permissões CONTEXTUAIS:**
+- ✅ Auditar código de aplicação para segurança (read-only, security-review-only)
+- ✅ Validar requisitos de compliance (compliance-mapping-only)
+- ✅ Colaborar em RFCs de threat modeling (review-only, no-architectural-decisions)
+- ✅ Revisar resultados de scans de segurança (scan-results-only, remediation-guidance-only)
+
+**Deliverables Padrão:**
+- `threat-model.md` — Modelo de ameaças (ativos, atores, vetores, mitigações)
+- `vulnerability-assessment-report.md` — Relatório de vulnerabilidades (SAST, DAST, SCA, container)
+- `security-audit-report.md` — Relatório de auditoria de segurança
+- `compliance-report.md` — Relatório de compliance (gaps, controles, recomendações)
+- `security-hardening-checklist.md` — Checklist de hardening (CIS, NIST, OWASP ASVS)
+- `security-test-plan.md` — Plano de testes de segurança
+- `secrets-management-plan.md` — Plano de gerenciamento de segredos
+- `penetration-test-plan.md` — Plano de teste de penetração
+
+**Configuração:** `packages/agent-security/agent.config.json`
+**Templates:** `packages/agent-security/src/templates/` (9 templates)
+**Testes:** `packages/agent-security/tests/competence.test.ts`
 
 **Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas (OKRs/KPIs), stakeholder management
 
