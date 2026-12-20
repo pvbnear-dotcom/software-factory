@@ -131,7 +131,7 @@ export function validateCompetence(
 
 ## Agentes Implementados
 
-### 1. UX Designer (`agent-ux-designer`)
+### 1. UX Designer (`agent-ux-designer`) ✅ Implementado
 
 ### 2. Tech Lead (`agent-tech-lead`)
 
