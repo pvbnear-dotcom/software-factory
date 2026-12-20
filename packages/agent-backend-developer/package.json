@@ -1,0 +1,27 @@
+{
+  "name": "@software-factory/agent-backend-developer",
+  "version": "1.0.0",
+  "description": "Backend Developer Agent - Especialista em desenvolvimento backend, APIs, banco de dados e lógica de negócio",
+  "main": "dist/agent.js",
+  "types": "dist/agent.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@software-factory/agents-core": "1.0.0",
+    "handlebars": "^4.7.8"
+  },
+  "devDependencies": {
+    "@types/handlebars": "^4.1.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
