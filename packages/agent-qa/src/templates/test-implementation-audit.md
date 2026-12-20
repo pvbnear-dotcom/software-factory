@@ -1,0 +1,149 @@
+# Test Implementation Audit
+
+**Scope:** {{#each scope}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+**Framework:** {{framework}}
+**Project ID:** {{projectId}}
+**Generated:** {{timestamp}}
+
+---
+
+## Executive Summary
+
+- **Total Tests:** {{metrics.totalTests}}
+- **Flaky Tests:** {{metrics.flakyTests}} ({{audit.flakinessRate}}%)
+- **Slow Tests:** {{metrics.slowTests}}
+- **Duplicate Tests:** {{metrics.duplicateTests}}
+- **Uncovered Branches:** {{metrics.uncoveredBranches}}
+- **Overall Health:** {{#if (lt audit.flakinessRate 1)}}🟢 Healthy{{else if (lt audit.flakinessRate 5)}}🟡 Degraded{{else}}🔴 Unhealthy{{/if}}
+
+## Findings by Category
+
+### Flakiness
+{{#each findings}}
+{{#if (eq category "flakiness")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Maintainability
+{{#each findings}}
+{{#if (eq category "maintainability")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Coverage Gaps
+{{#each findings}}
+{{#if (eq category "coverage-gap")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Anti-Patterns
+{{#each findings}}
+{{#if (eq category "anti-pattern")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Performance
+{{#each findings}}
+{{#if (eq category "performance")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Reliability
+{{#each findings}}
+{{#if (eq category "reliability")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+### Best Practices
+{{#each findings}}
+{{#if (eq category "best-practice")}}
+| File | Line | Severity | Description | Recommendation |
+|------|------|----------|-------------|----------------|
+| {{file}} | {{line || 'N/A'}} | {{severity}} | {{description}} | {{recommendation}} |
+
+{{/if}}
+{{/each}}
+
+## Findings by Severity
+
+| Severity | Count |
+|----------|-------|
+| Critical | {{#each findings}}{{#if (eq severity "critical")}}1{{/if}}{{/each}} |
+| High | {{#each findings}}{{#if (eq severity "high")}}1{{/if}}{{/each}} |
+| Medium | {{#each findings}}{{#if (eq severity "medium")}}1{{/if}}{{/each}} |
+| Low | {{#each findings}}{{#if (eq severity "low")}}1{{/if}}{{/each}} |
+| Info | {{#each findings}}{{#if (eq severity "info")}}1{{/if}}{{/each}} |
+
+## Common Anti-Patterns Detected
+
+| Pattern | Occurrences | Files Affected |
+|---------|-------------|----------------|
+| Testing implementation details | TBD | TBD |
+| Interdependent tests | TBD | TBD |
+| Excessive mocking | TBD | TBD |
+| Flaky async assertions | TBD | TBD |
+| No negative test cases | TBD | TBD |
+| Magic numbers in assertions | TBD | TBD |
+| Test logic in setup/teardown | TBD | TBD |
+| Duplicate test cases | {{metrics.duplicateTests}} | TBD |
+
+## Recommendations Priority Matrix
+
+| Priority | Action | Effort | Impact |
+|----------|--------|--------|--------|
+| P0 | Fix critical flakiness | Medium | High |
+| P0 | Address coverage gaps in critical paths | High | High |
+| P1 | Refactor anti-patterns | Medium | Medium |
+| P1 | Remove duplicate tests | Low | Medium |
+| P2 | Improve test naming | Low | Low |
+| P2 | Add missing negative cases | Medium | Medium |
+| P3 | Document test conventions | Low | Low |
+
+## Action Items
+
+| Finding ID | Action | Owner | Due Date | Status |
+|------------|--------|-------|----------|--------|
+{{#each findings}}
+{{#if (or (eq severity "critical") (eq severity "high"))}}
+| {{id}} | {{recommendation}} | TBD | TBD | Open |
+{{/if}}
+{{/each}}
+
+## Compliance with Test Standards
+
+| Standard | Status | Notes |
+|----------|--------|-------|
+| Naming convention | {{#if (eq audit.namingCompliance "pass")}}✅{{else}}❌{{/if}} | |
+| Structure (AAA/GWT) | {{#if (eq audit.structureCompliance "pass")}}✅{{else}}❌{{/if}} | |
+| Assertion quality | {{#if (eq audit.assertionCompliance "pass")}}✅{{else}}❌{{/if}} | |
+| Independence | {{#if (eq audit.independenceCompliance "pass")}}✅{{else}}❌{{/if}} | |
+| Determinism | {{#if (eq audit.determinismCompliance "pass")}}✅{{else}}❌{{/if}} | |
+
+---
+
+*Generated by QA Agent - Software Factory*
+*Template: test-implementation-audit*

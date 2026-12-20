@@ -1,0 +1,64 @@
+# Quality Gates Configuration
+
+**Config:** {{configName}}
+**Project ID:** {{projectId}}
+**Generated:** {{timestamp}}
+
+---
+
+config:
+  version: "1.0"
+  projectId: "{{projectId}}"
+
+gates:
+{{#each gates}}
+  - name: "{{name}}"
+    type: "{{type}}"
+    stage: "{{stage}}"
+    threshold:
+      metric: "{{threshold.metric}}"
+      operator: "{{threshold.operator}}"
+      value: {{threshold.value}}
+    blocking: {{blocking}}
+    description: "{{description}}"
+    remediation: "{{remediation}}"
+{{/each}}
+
+dashboards:
+{{#each dashboards}}
+  - name: "{{name}}"
+    metrics:
+{{#each metrics}}
+      - "{{this}}"
+{{/each}}
+    refreshInterval: "{{refreshInterval}}"
+{{/each}}
+
+notifications:
+  onFailure:
+{{#each notifications.onFailure}}
+    - "{{this}}"
+{{/each}}
+  onDegradation:
+{{#each notifications.onDegradation}}
+    - "{{this}}"
+{{/each}}
+  channels:
+{{#each notifications.channels}}
+    {{@key}}: "{{this}}"
+{{/each}}
+
+exemptions:
+{{#each exemptions}}
+  - gate: "{{gate}}"
+    scope: "{{scope}}"
+    reason: "{{reason}}"
+    expiry: "{{expiry}}"
+    approvedBy: "{{approvedBy}}"
+{{/each}}
+
+# Summary
+summary:
+  totalGates: {{config.totalGates}}
+  blockingGates: {{config.blockingGates}}
+  advisoryGates: {{config.advisoryGates}}
