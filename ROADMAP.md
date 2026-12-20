@@ -12,8 +12,8 @@
 | 2 | **Tech Lead** | ✅ Crítica | **Concluído** | — | — |
 | 3 | **Product Manager** | 🔥 Alta | **Concluído** | 2-3 semanas | UX Designer, Tech Lead |
 | 4 | **DevOps** | 🔥 Alta | **Concluído** | 3-4 semanas | Tech Lead |
-| 5 | **QA** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
-| 6 | **Security** | 🟡 Média | Planejado | 2-3 semanas | Tech Lead, DevOps |
+| 5 | **QA** | ✅ Média | **Concluído** | 2-3 semanas | Tech Lead, DevOps |
+| 6 | **Security** | ✅ Média | **Concluído** | 2-3 semanas | Tech Lead, DevOps |
 | 7 | **Backend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | Tech Lead, DevOps, PM |
 | 8 | **Frontend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | UX Designer, Tech Lead, PM |
 
@@ -475,6 +475,17 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 ---
 
+## ⚠️ Pendências Conhecidas
+
+| # | Pendência | Severidade | Local | Status |
+|---|-----------|------------|-------|--------|
+| 1 | Tech Lead sem testes de competência (`tests/competence.test.ts`) | Média | `packages/agent-tech-lead/` | Resolvido ✅ |
+| 2 | DevOps sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-devops/src/` | Aberto |
+| 3 | Security sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-security/src/` | Aberto |
+| 4 | Testes do Product Manager em local não-padrão (`src/tests/` em vez de `tests/`) | Baixa | `packages/agent-product-manager/` | Aberto |
+| 5 | Script `typecheck` não exposto no `package.json` raiz | Baixa | `package.json` | Aberto |
+| 6 | `agents-core/src/registry.ts` não existe (registro/descoberta de agentes) | Média | `packages/agents-core/src/` | Aberto |
+
 ## 🔄 Processo de Atualização
 
 1. **Ao iniciar agente**: Atualizar status para "Em Progresso", preencher checklist
@@ -485,5 +496,6 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 ---
 
 *Documento vivo — Atualize a cada marco atingido.*
-*Última atualização: 2026-12-18*
-*Próxima revisão: Início da Fase 5 (QA)*
+*Última atualização: 2026-12-20*
+*Próxima revisão: Revisar pendências de padronização e cobertura de testes*
+*Alterações recentes: Pendência #1 resolvida — Tech Lead agora possui tests/competence.test.ts com 122 testes passando (HARD blocks, SOFT redirects, CONTEXTUAL permissions, templates, approvals, integração).*
