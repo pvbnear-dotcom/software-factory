@@ -23,10 +23,12 @@ software-factory/
 │   ├── agents-core/          # Núcleo compartilhado (tipos, guards, contexto)
 │   ├── agent-ux-designer/    # Agente UX Designer
 │   ├── agent-tech-lead/      # Agente Tech Lead
-│   ├── agent-product-manager/ # (futuro)
-│   ├── agent-devops/         # (futuro)
-│   ├── agent-qa/             # (futuro)
-│   └── agent-security/       # (futuro)
+│   ├── agent-product-manager/ # Agente Product Manager
+│   ├── agent-devops/         # Agente DevOps
+│   ├── agent-qa/             # Agente QA
+│   ├── agent-security/       # Agente Security
+│   ├── agent-backend-developer/ # Agente Backend Developer
+│   └── agent-frontend-developer/ # Agente Frontend Developer
 ├── scripts/
 │   └── validate-agents.js    # Validação de integridade dos agentes
 └── .github/workflows/        # CI/CD para validação contínua
@@ -63,6 +65,102 @@ software-factory/
 | Technical debt management | Definição de design tokens |
 
 **Deliverables:** `architecture-overview`, `adr`, `tech-spec`, `coding-standards`, `testing-strategy`, `ci-cd-pipeline`, `performance-budget`, `security-threat-model`, `tech-debt-register`
+
+---
+
+### 3. Product Manager (`agent-product-manager`)
+**Domínio:** Estratégia de produto, requirements engineering, backlog management, roadmap planning, métricas, stakeholder management
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| Product Strategy & Vision | Escrever código de implementação |
+| User Stories INVEST + Gherkin | Design visual/UX |
+| Backlog Prioritization (RICE) | Decisões de arquitetura técnica |
+| Roadmap Planning com OKRs | Database design |
+| KPI Dashboard & OKRs | Infraestrutura/Deployment |
+| Stakeholder Mapping (RACI) | Security implementation |
+
+**Deliverables:** `product-strategy`, `prd`, `user-stories`, `backlog`, `roadmap`, `kpi-dashboard`, `stakeholder-map`, `release-notes`
+
+---
+
+### 4. DevOps (`agent-devops`)
+**Domínio:** Infraestrutura como código, deployment, observabilidade, incident response, platform engineering
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| IaC (Terraform, Pulumi, CloudFormation) | Product decisions |
+| CI/CD Pipeline Design & Implementation | UX/UI design |
+| Observability Stack (Prometheus, Grafana, Loki, Tempo) | Application code implementation |
+| SLO/SLI Definition & Error Budgeting | Database schema design |
+| Alerting & Incident Response (Runbooks) | API contract definition |
+| Disaster Recovery Planning (RTO/RPO) | Architecture decisions |
+
+**Deliverables:** `infrastructure-overview`, `terraform-module`, `ci-cd-pipeline`, `monitoring-stack`, `alerting-rules`, `runbook`, `disaster-recovery-plan`, `cost-optimization-report`, `deployment-checklist`, `incident-postmortem`
+
+---
+
+### 5. QA (`agent-qa`)
+**Domínio:** Planejamento de testes, automação de testes, quality gates, análise de defeitos
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| Test Strategy & Planning | Product decisions |
+| Test Plan & Test Cases (Gherkin) | UX/UI design |
+| Test Automation (unit, integration, e2e) | Application code implementation |
+| Quality Gates Configuration | Database schema design |
+| Defect Analysis | API contract definition |
+| Flakiness Management | Architecture decisions |
+
+**Deliverables:** `test-strategy`, `test-plan`, `test-cases`, `test-automation-plan`, `unit-test-spec`, `integration-test-spec`, `e2e-test-spec`, `performance-test-plan`, `security-test-plan`, `quality-gates-config`, `test-report`, `defect-analysis`, `flakiness-report`, `test-coverage-report`, `mutation-test-report`
+
+---
+
+### 6. Security (`agent-security`)
+**Domínio:** Segurança de aplicações, modelagem de ameaças, avaliação de vulnerabilidades, compliance
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| Threat Modeling (STRIDE, PASTA, OWASP) | Product decisions |
+| Vulnerability Assessment (SAST, DAST, SCA) | UX/UI design |
+| Compliance (LGPD, GDPR, ISO 27001, SOC2) | Application code implementation |
+| Security Auditing | Database schema design |
+| Security Hardening (CIS benchmarks) | API contract definition |
+| Penetration Test Planning | Architecture decisions |
+
+**Deliverables:** `threat-model`, `vulnerability-assessment-report`, `security-audit-report`, `compliance-report`, `security-hardening-checklist`, `security-test-plan`, `secrets-management-plan`, `penetration-test-plan`
+
+---
+
+### 7. Backend Developer (`agent-backend-developer`)
+**Domínio:** Desenvolvimento backend, APIs REST/GraphQL, banco de dados, lógica de negócio e camadas de serviço
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| API Development (REST, GraphQL, gRPC) | Product decisions |
+| Database Design (schemas, tabelas, índices) | UX/UI design |
+| Backend Development (service, repository, controller) | Frontend implementation |
+| Business Logic Implementation | Architecture decisions |
+| Authentication & Authorization (JWT, OAuth2, RBAC) | Coding standards |
+| Async Processing (filas, pub/sub, retry) | Infrastructure/Deployment |
+
+**Deliverables:** `api-specification`, `database-schema`, `service-layer-spec`, `repository-layer-spec`, `controller-layer-spec`, `dto-spec`, `middleware-spec`, `authentication-authorization-plan`, `error-handling-spec`, `logging-monitoring-spec`, `migration-plan`, `api-contract`, `pagination-spec`, `filtering-sorting-spec`, `api-versioning-spec`, `rate-limiting-spec`, `caching-spec`, `async-processing-spec`, `integration-spec`, `code-generation-spec`
+
+---
+
+### 8. Frontend Developer (`agent-frontend-developer`)
+**Domínio:** Implementação frontend, interfaces de usuário, gerenciamento de estado e integração com APIs
+
+| ✅ Permitido | ❌ Bloqueado (HARD) |
+|-------------|---------------------|
+| UI Implementation (componentes, páginas, layouts) | Product decisions |
+| State Management (Zustand, Redux, Context, Pinia) | UX/UI design |
+| Frontend Development (React, Vue, Angular, Svelte) | Backend implementation |
+| API Integration (axios, fetch, SWR, React Query) | Database schema design |
+| Formulários e Validação (React Hook Form, Zod) | API contract definition |
+| Acessibilidade (WCAG, ARIA, HTML semântico) | Architecture decisions |
+
+**Deliverables:** `component-spec`, `page-spec`, `layout-spec`, `design-tokens-implementation`, `state-management-spec`, `routing-spec`, `form-spec`, `api-integration-spec`, `frontend-performance-spec`, `accessibility-implementation-spec`, `frontend-testing-spec`, `build-config-spec`
 
 ---
 
@@ -215,7 +313,7 @@ npm run build
 3. Você desenvolve seguindo as especificações
    │
    ▼
-4. (Futuro) Adicione agentes QA, DevOps, Security, etc.
+4. Adicione agentes QA, DevOps, Security, Backend Developer e Frontend Developer conforme necessário.
 ```
 
 ---
@@ -287,7 +385,7 @@ O pipeline valida automaticamente em cada PR:
 - [ ] Registrar no `packages/agents-core/src/registry.ts`
 - [ ] Executar `npm run agents:validate`
 
-### Exemplo: Product Manager (Futuro)
+### Exemplo: Product Manager
 
 ```json
 {
@@ -314,6 +412,12 @@ O pipeline valida automaticamente em cada PR:
 - **[packages/agents-core](packages/agents-core)** - Tipos, interfaces, guards, contexto
 - **[packages/agent-ux-designer](packages/agent-ux-designer)** - Implementação UX Designer
 - **[packages/agent-tech-lead](packages/agent-tech-lead)** - Implementação Tech Lead
+- **[packages/agent-product-manager](packages/agent-product-manager)** - Implementação Product Manager
+- **[packages/agent-devops](packages/agent-devops)** - Implementação DevOps
+- **[packages/agent-qa](packages/agent-qa)** - Implementação QA
+- **[packages/agent-security](packages/agent-security)** - Implementação Security
+- **[packages/agent-backend-developer](packages/agent-backend-developer)** - Implementação Backend Developer
+- **[packages/agent-frontend-developer](packages/agent-frontend-developer)** - Implementação Frontend Developer
 
 ## 🔧 Extensibilidade
 
