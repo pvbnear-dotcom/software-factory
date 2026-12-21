@@ -172,6 +172,15 @@ export class ProductManagerAgent extends BaseAgent {
           } else {
             deliverables.push(await this.createPRD(request, context));
           }
+        } else if (request.domain === "stakeholder-management") {
+          // Differentiate by input content
+          if ((request.input as any).stakeholders) {
+            deliverables.push(await this.createStakeholderMap(request, context));
+          } else if ((request.input as any).version) {
+            deliverables.push(await this.writeReleaseNotes(request, context));
+          } else {
+            throw new Error("stakeholder-management specify requer stakeholders ou version no input");
+          }
         } else {
           throw new Error(`Domínio não suportado para specify: ${request.domain}`);
         }
@@ -203,19 +212,6 @@ export class ProductManagerAgent extends BaseAgent {
 
       case "collaborate":
         deliverables.push(await this.collaborate(request, context));
-        break;
-
-      case "specify":
-        if (request.domain === "stakeholder-management") {
-          // Differentiate by input content
-          if ((request.input as any).stakeholders) {
-            deliverables.push(await this.createStakeholderMap(request, context));
-          } else if ((request.input as any).version) {
-            deliverables.push(await this.writeReleaseNotes(request, context));
-          } else {
-            throw new Error("stakeholder-management specify requer stakeholders ou version no input");
-          }
-        }
         break;
 
       default:

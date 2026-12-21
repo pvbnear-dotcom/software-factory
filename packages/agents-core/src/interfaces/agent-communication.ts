@@ -240,6 +240,13 @@ export interface AgentMetadata {
   description: string;
   allowedDomains: Domain[];
   forbiddenActions: Action[];
+  softRedirects?: Record<string, AgentId>;
+  contextualPermissions?: Array<{
+    id: string;
+    condition: string;
+    constraints: string[];
+    description: string;
+  }>;
   deliverableTemplates: string[];
   requiredApprovals: Record<string, AgentId[]>;
 }

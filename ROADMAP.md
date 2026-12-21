@@ -480,11 +480,11 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 | # | Pendência | Severidade | Local | Status |
 |---|-----------|------------|-------|--------|
 | 1 | Tech Lead sem testes de competência (`tests/competence.test.ts`) | Média | `packages/agent-tech-lead/` | Resolvido ✅ |
-| 2 | DevOps sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-devops/src/` | Aberto |
-| 3 | Security sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-security/src/` | Aberto |
-| 4 | Testes do Product Manager em local não-padrão (`src/tests/` em vez de `tests/`) | Baixa | `packages/agent-product-manager/` | Aberto |
-| 5 | Script `typecheck` não exposto no `package.json` raiz | Baixa | `package.json` | Aberto |
-| 6 | `agents-core/src/registry.ts` não existe (registro/descoberta de agentes) | Média | `packages/agents-core/src/` | Aberto |
+| 2 | DevOps sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-devops/src/` | Resolvido ✅ |
+| 3 | Security sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-security/src/` | Resolvido ✅ |
+| 4 | Testes do Product Manager em local não-padrão (`src/tests/` em vez de `tests/`) | Baixa | `packages/agent-product-manager/` | Resolvido ✅ |
+| 5 | Script `typecheck` não exposto no `package.json` raiz | Baixa | `package.json` | Resolvido ✅ |
+| 6 | `agents-core/src/registry.ts` não existe (registro/descoberta de agentes) | Média | `packages/agents-core/src/` | Resolvido ✅ |
 
 ## 🔄 Processo de Atualização
 
