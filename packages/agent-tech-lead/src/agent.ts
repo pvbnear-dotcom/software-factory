@@ -915,4 +915,6 @@ export function createTechLeadAgent(): TechLeadAgent {
   return new TechLeadAgent();
 }
 
+export { TECH_LEAD_GUARD };
+
 export default TechLeadAgent;
