@@ -10,7 +10,8 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md,json,yaml,yml}\"",
-    "agents:validate": "node scripts/validate-agents.js"
+    "agents:validate": "node scripts/validate-agents.js",
+    "typecheck": "turbo run build"
   },
   "devDependencies": {
     "turbo": "^2.0.0",

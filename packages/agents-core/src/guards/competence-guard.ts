@@ -46,23 +46,23 @@ export class CompetenceValidator {
    * Implementa lógica de 3 níveis: HARD, SOFT, CONTEXTUAL
    */
   validate(guard: CompetenceGuardType, action: AgentAction, context: ExecutionContext): GuardResult {
-    // 1. Verificação HARD: Domínio permitido
-    const domainCheck = this.checkDomain(guard, action);
-    if (!domainCheck.allowed) return domainCheck;
-
-    // 2. Verificação HARD: Ação explicitamente proibida
+    // 1. Verificação HARD: Ações explicitamente proibidas (sempre bloqueadas, mesmo com contextual)
     const forbiddenCheck = this.checkForbiddenActions(guard, action);
     if (!forbiddenCheck.allowed) return forbiddenCheck;
 
-    // 3. Verificação HARD: Ações que sempre requerem guarda
+    // 2. Verificação CONTEXTUAL: Permissões condicionais (permitem ações fora do domínio normal)
+    const contextualCheck = this.checkContextualPermissions(guard, action, context);
+    if (contextualCheck.level === "CONTEXTUAL") return contextualCheck;
+
+    // 3. Verificação HARD: Domínio permitido
+    const domainCheck = this.checkDomain(guard, action);
+    if (!domainCheck.allowed) return domainCheck;
+
+    // 4. Verificação HARD: Ações que sempre requerem guarda
     if (GUARDED_ACTIONS.includes(action.type)) {
       const guardedCheck = this.checkGuardedAction(guard, action);
       if (!guardedCheck.allowed) return guardedCheck;
     }
-
-    // 4. Verificação CONTEXTUAL: Permissões condicionais
-    const contextualCheck = this.checkContextualPermissions(guard, action, context);
-    if (contextualCheck.level === "CONTEXTUAL") return contextualCheck;
 
     // 5. Verificação SOFT: Redirecionamentos suaves
     const softRedirect = this.checkSoftRedirects(guard, action);

@@ -140,6 +140,16 @@ export {
 } from "./types";
 
 /**
+ * Registro e descoberta de agentes
+ */
+export {
+  AGENT_REGISTRY,
+  AgentRegistry,
+  agentRegistry,
+  getAgentRegistry,
+} from "./registry";
+
+/**
  * Versão do pacote
  */
 export const VERSION = "1.0.0";

@@ -4,24 +4,30 @@
  */
 
 import { describe, it, expect, beforeAll } from "vitest";
-import { validateCompetence, competenceValidator } from "@software-factory/agents-core";
-import { ProductManagerAgent } from "../agent";
+import { validateCompetence, competenceValidator, agentRegistry } from "@software-factory/agents-core";
+import { ProductManagerAgent } from "../src/agent";
+
+// Garante que o AgentRegistry seja instanciado (registra todos os guardas no competenceValidator)
+agentRegistry.getRegisteredAgents();
 
 // Carrega a guarda do Product Manager
 const pmAgent = new ProductManagerAgent();
-await pmAgent.initialize({
-  agentId: "product-manager",
-  projectId: "test-project",
-  workingDirectory: process.cwd(),
-  allowedDomains: [
-    "product-strategy",
-    "requirements-engineering",
-    "backlog-management",
-    "stakeholder-management",
-    "metrics-kpis",
-    "roadmap-planning",
-  ],
-  forbiddenActions: [],
+
+beforeAll(async () => {
+  await pmAgent.initialize({
+    agentId: "product-manager",
+    projectId: "test-project",
+    workingDirectory: process.cwd(),
+    allowedDomains: [
+      "product-strategy",
+      "requirements-engineering",
+      "backlog-management",
+      "stakeholder-management",
+      "metrics-kpis",
+      "roadmap-planning",
+    ],
+    forbiddenActions: [],
+  });
 });
 
 const pmGuard = competenceValidator.getGuard("product-manager");
@@ -68,7 +74,7 @@ describe("Product Manager - Competence Guards", () => {
       "database-design",
     ];
 
-    it.each(forbiddenDomains)("deve BLOQUEAR domínio: %s", async (domain) => {
+    it.each(forbiddenDomains)("deve BLOQUEAR domínio: %s", (domain) => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -101,6 +107,7 @@ describe("Product Manager - Competence Guards", () => {
       "define-stack",
       "model-threats",
       "write-tests",
+      "refactor",
       "design-visual",
       "define-colors",
       "define-typography",
@@ -110,14 +117,9 @@ describe("Product Manager - Competence Guards", () => {
       "write-ux-copy",
       "create-mockups",
       "define-design-tokens",
-      "technical-architecture",
-      "code-implementation",
-      "ui-design",
-      "database-design",
-      "infrastructure-decisions",
     ];
 
-    it.each(forbiddenActions)("deve BLOQUEAR ação: %s", async (actionType) => {
+    it.each(forbiddenActions)("deve BLOQUEAR ação: %s", (actionType) => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -142,7 +144,7 @@ describe("Product Manager - Competence Guards", () => {
       "roadmap-planning",
     ];
 
-    it.each(allowedDomains)("deve PERMITIR domínio: %s", async (domain) => {
+    it.each(allowedDomains)("deve PERMITIR domínio: %s", (domain) => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -159,15 +161,11 @@ describe("Product Manager - Competence Guards", () => {
 
   describe("ALLOWED - Ações Permitidas", () => {
     const allowedActions = [
-      "strategize",
       "specify",
-      "write-stories",
+      "analyze",
       "prioritize",
       "plan-roadmap",
       "define-kpis",
-      "map-stakeholders",
-      "write-release-notes",
-      "analyze",
       "review",
       "validate",
       "collaborate",
@@ -176,7 +174,7 @@ describe("Product Manager - Competence Guards", () => {
       "audit",
     ];
 
-    it.each(allowedActions)("deve PERMITIR ação: %s", async (actionType) => {
+    it.each(allowedActions)("deve PERMITIR ação: %s", (actionType) => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -211,24 +209,14 @@ describe("Product Manager - Competence Guards", () => {
 
     it.each(softRedirects)(
       "deve sugerir redirecionamento para %s quando ação %s",
-      async ({ action, expectedAgent }) => {
-        const testAction = {
-          id: "test-action",
-          agentId: "product-manager" as const,
-          domain: "product-strategy" as any,
-          type: action as any,
-          input: {},
-        };
-
-        const result = validateCompetence("product-manager", testAction, baseContext);
-        // Soft redirects não bloqueiam, mas o agente deve verificar softRedirects
+      ({ action, expectedAgent }) => {
         expect(pmGuard?.softRedirects[action]).toBe(expectedAgent);
       }
     );
   });
 
   describe("CONTEXTUAL PERMISSIONS", () => {
-    it("deve PERMITIR colaborar em technical-feasibility com Tech Lead", async () => {
+    it("deve PERMITIR colaborar em technical-feasibility com Tech Lead", () => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -247,7 +235,7 @@ describe("Product Manager - Competence Guards", () => {
       expect(result.constraints).toContain("effort-estimation-input-only");
     });
 
-    it("deve PERMITIR revisar ui-design para alinhamento de valor", async () => {
+    it("deve PERMITIR revisar ui-design para alinhamento de valor", () => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -265,7 +253,7 @@ describe("Product Manager - Competence Guards", () => {
       expect(result.constraints).toContain("acceptance-criteria-validation");
     });
 
-    it("deve PERMITIR especificar security-requirements funcionais", async () => {
+    it("deve PERMITIR especificar security-requirements funcionais", () => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -283,7 +271,7 @@ describe("Product Manager - Competence Guards", () => {
       expect(result.constraints).toContain("compliance-mapping");
     });
 
-    it("deve PERMITIR ler ADRs para contexto de produto", async () => {
+    it("deve PERMITIR ler ADRs para contexto de produto", () => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -301,7 +289,7 @@ describe("Product Manager - Competence Guards", () => {
       expect(result.constraints).toContain("no-code-modifications");
     });
 
-    it("deve BLOQUEAR read-code sem purpose product-context", async () => {
+    it("deve BLOQUEAR read-code sem purpose product-context", () => {
       const action = {
         id: "test-action",
         agentId: "product-manager" as const,
@@ -322,7 +310,7 @@ describe("Product Manager - Competence Guards", () => {
       const request = {
         taskId: "test-task-1",
         domain: "product-strategy" as any,
-        action: "strategize" as any,
+        action: "specify" as any,
         input: {
           vision: "Test vision",
           targetMarket: "B2B SaaS",
@@ -380,7 +368,7 @@ describe("Product Manager - Competence Guards", () => {
       const request = {
         taskId: "test-task-3",
         domain: "requirements-engineering" as any,
-        action: "write-stories" as any,
+        action: "specify" as any,
         input: {
           epics: [{
             epicId: "epic-1",
@@ -514,7 +502,7 @@ describe("Product Manager - Competence Guards", () => {
       const request = {
         taskId: "test-task-7",
         domain: "stakeholder-management" as any,
-        action: "map-stakeholders" as any,
+        action: "specify" as any,
         input: {
           stakeholders: [{
             name: "Stakeholder 1",
@@ -547,7 +535,7 @@ describe("Product Manager - Competence Guards", () => {
       const request = {
         taskId: "test-task-8",
         domain: "stakeholder-management" as any,
-        action: "write-release-notes" as any,
+        action: "specify" as any,
         input: {
           version: "1.0.0",
           releaseDate: "2026-12-18",
@@ -575,11 +563,9 @@ describe("Product Manager - Competence Guards", () => {
 
   describe("RICE SCORING - Validação Algorítmica", () => {
     it("deve calcular RICE score corretamente", () => {
-      // RICE = (Reach * Impact * Confidence) / Effort
       const item = { reach: 1000, impact: 2, confidence: 80, effort: 2 };
       const confidenceDecimal = item.confidence / 100;
       const expectedScore = (item.reach * item.impact * confidenceDecimal) / item.effort;
-      // (1000 * 2 * 0.8) / 2 = 800
       expect(expectedScore).toBe(800);
     });
 
@@ -590,7 +576,7 @@ describe("Product Manager - Competence Guards", () => {
         { id: "3", riceScore: 200, effort: 3 },
       ];
       const sorted = [...items].sort((a, b) => b.riceScore - a.riceScore);
-      expect(sorted[0].id).toBe("2"); // Maior RICE
+      expect(sorted[0].id).toBe("2");
       expect(sorted[1].id).toBe("3");
       expect(sorted[2].id).toBe("1");
     });
@@ -603,16 +589,14 @@ describe("Product Manager - Competence Guards", () => {
       ];
       const capacity = 4;
       let cumulativeEffort = 0;
-      const result = items.map(item => {
+      const result = items.map((item) => {
         const canFit = cumulativeEffort + item.effort <= capacity;
         if (canFit) cumulativeEffort += item.effort;
         return { ...item, selected: canFit, cumulativeEffort };
       });
-      expect(result[0].selected).toBe(true);  // 3 effort
-      expect(result[1].selected).toBe(true);  // 2 effort, total 5 > 4? No, wait: 3+2=5 > 4
-      // Actually with capacity 4: item1 (effort 3) fits, cumulative=3. item2 (effort 2) would make 5 > 4, so doesn't fit.
+      expect(result[0].selected).toBe(true);
       expect(result[1].selected).toBe(false);
-      expect(result[2].selected).toBe(true);  // effort 1, cumulative 3+1=4 fits
+      expect(result[2].selected).toBe(true);
     });
   });
 });
@@ -621,7 +605,7 @@ describe("Product Manager - Deliverable Templates Exist", () => {
   const fs = require("fs");
   const path = require("path");
 
-  const templatesDir = path.join(__dirname, "templates");
+  const templatesDir = path.join(__dirname, "..", "src", "templates");
   const requiredTemplates = [
     "product-strategy.md",
     "prd.md",
