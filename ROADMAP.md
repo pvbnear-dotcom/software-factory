@@ -479,12 +479,15 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 | # | Pendência | Severidade | Local | Status |
 |---|-----------|------------|-------|--------|
-| 1 | Tech Lead sem testes de competência (`tests/competence.test.ts`) | Média | `packages/agent-tech-lead/` | Resolvido ✅ |
+| 1 | Tech Lead: guard não bloqueava domínio não-permitido (contextual contornava domain check) | Média | `packages/agents-core/src/guards/competence-guard.ts` | Resolvido ✅ (ordem: domain antes de contextual) |
 | 2 | DevOps sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-devops/src/` | Resolvido ✅ |
 | 3 | Security sem `src/rules/`, `src/tools/` e `src/index.ts` | Baixa | `packages/agent-security/src/` | Resolvido ✅ |
 | 4 | Testes do Product Manager em local não-padrão (`src/tests/` em vez de `tests/`) | Baixa | `packages/agent-product-manager/` | Resolvido ✅ |
 | 5 | Script `typecheck` não exposto no `package.json` raiz | Baixa | `package.json` | Resolvido ✅ |
 | 6 | `agents-core/src/registry.ts` não existe (registro/descoberta de agentes) | Média | `packages/agents-core/src/` | Resolvido ✅ |
+| 7 | `agents-core` sem arquivos de teste (`vitest` falhava com "No test files found") | Média | `packages/agents-core/tests/` | Resolvido ✅ (`competence.test.ts` adicionado) |
+| 8 | ESLint não configurado em nenhum pacote (`lint` falhava em 9/9) | Alta | raiz + `packages/*/` | Resolvido ✅ (`.eslintrc.json` adicionado) |
+| 9 | Script `test` ausente no `package.json` raiz | Baixa | `package.json` | Resolvido ✅ (`turbo run test --continue`) |
 
 ## 🔄 Processo de Atualização
 
