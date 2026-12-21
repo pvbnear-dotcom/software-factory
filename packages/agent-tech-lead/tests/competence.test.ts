@@ -232,7 +232,7 @@ describe("Tech Lead Agent - Competence Guard", () => {
       expect(result.constraints).toContain("no-visual-decisions");
     });
 
-    it("should BLOCK review for ui-design domain (domain not allowed, contextual unreachable)", async () => {
+    it("should ALLOW review for ui-design domain via CONTEXTUAL permission (validate-design-feasibility)", async () => {
       const testAction = {
         id: "test-action-id",
         agentId: "tech-lead" as const,
@@ -244,12 +244,13 @@ describe("Tech Lead Agent - Competence Guard", () => {
 
       const result = validateCompetence("tech-lead", testAction, mockContext);
 
-      // ui-design is not an allowedDomain → blocked at domain check before contextual permissions are evaluated
-      expect(result.allowed).toBe(false);
-      expect(result.level).toBe("HARD");
+      // ui-design is not an allowedDomain, but the contextual permission
+      // "validate-design-feasibility" matches (review + ui-design) → CONTEXTUAL
+      expect(result.allowed).toBe(true);
+      expect(result.level).toBe("CONTEXTUAL");
     });
 
-    it("should BLOCK validate for accessibility domain (domain not allowed, contextual unreachable)", async () => {
+    it("should ALLOW validate for accessibility domain via CONTEXTUAL permission (audit-accessibility-implementation)", async () => {
       const testAction = {
         id: "test-action-id",
         agentId: "tech-lead" as const,
@@ -261,9 +262,10 @@ describe("Tech Lead Agent - Competence Guard", () => {
 
       const result = validateCompetence("tech-lead", testAction, mockContext);
 
-      // accessibility is not an allowedDomain → blocked at domain check before contextual permissions are evaluated
-      expect(result.allowed).toBe(false);
-      expect(result.level).toBe("HARD");
+      // accessibility is not an allowedDomain, but the contextual permission
+      // "audit-accessibility-implementation" matches (validate + accessibility) → CONTEXTUAL
+      expect(result.allowed).toBe(true);
+      expect(result.level).toBe("CONTEXTUAL");
     });
 
     it("should DENY review-rfc with non-design-system topic in allowed domain", async () => {

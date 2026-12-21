@@ -50,11 +50,12 @@ export class CompetenceValidator {
     const forbiddenCheck = this.checkForbiddenActions(guard, action);
     if (!forbiddenCheck.allowed) return forbiddenCheck;
 
-    // 2. Verificação CONTEXTUAL: Permissões condicionais (permitem ações fora do domínio normal)
+    // 2. Verificação CONTEXTUAL: Permissões condicionais (permitem ações fora do domínio normal
+    //    em condições específicas — ex: QA lendo código, PM revisando UX, TL auditando acessibilidade)
     const contextualCheck = this.checkContextualPermissions(guard, action, context);
     if (contextualCheck.level === "CONTEXTUAL") return contextualCheck;
 
-    // 3. Verificação HARD: Domínio permitido
+    // 3. Verificação HARD: Domínio permitido (apenas se nenhuma permissão contextual se aplicou)
     const domainCheck = this.checkDomain(guard, action);
     if (!domainCheck.allowed) return domainCheck;
 
