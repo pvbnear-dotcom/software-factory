@@ -56,6 +56,9 @@ coverage/
 # Agent context (local development)
 .agent-context/
 
+# Orchestrator runtime data
+.sf-orchestrator/
+
 # Package manager
 package-lock.json
 yarn.lock

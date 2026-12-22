@@ -12,7 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@software-factory/agents-core": "workspace:*",
+    "@software-factory/agents-core": "file:../agents-core",
     "handlebars": "^4.7.8"
   },
   "devDependencies": {

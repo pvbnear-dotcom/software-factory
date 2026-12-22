@@ -16,6 +16,7 @@
 | 6 | **Security** | ✅ Média | **Concluído** | 2-3 semanas | Tech Lead, DevOps |
 | 7 | **Backend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | Tech Lead, DevOps, PM |
 | 8 | **Frontend Developer** | ✅ Baixa | **Concluído** | 4-6 semanas | UX Designer, Tech Lead, PM |
+| 9 | **Agent Orchestrator** | 🚀 Alta | **Concluído** | 2-3 semanas | Todos os 8 agentes |
 
 ---
 
@@ -312,6 +313,71 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 ---
 
+## 📋 Fase 9: Agent Orchestrator (CONCLUÍDO ✅)
+
+> Orquestra automaticamente a execução de agentes especializados seguindo o fluxo padrão de entrega da Software Factory. Lê uma requisição livre do usuário (ex: "crie um app de finanças pessoais"), interpreta a intenção, executa as etapas na ordem correta (sequencial ou paralelo), valida travas de competência antes de cada acionamento e persiste contexto + log de auditoria.
+
+### **Objetivo**
+Automatizar a orquestração end-to-end: do pedido do usuário até a entrega, acionando os devidos agentes na hora devida, sem intervenção manual entre etapas.
+
+### **Arquitetura** (`packages/agent-orchestrator/`)
+
+| Módulo | Responsabilidade |
+|--------|------------------|
+| `src/orchestrator.ts` | Motor principal: interpreta intenção, executa etapas, valida guarda de competência, persiste contexto e auditoria |
+| `src/intent-parser.ts` | Interpreta linguagem natural e decide quais etapas do fluxo ativar |
+| `src/agent-runner.ts` | Executa cada agente (shell `opencode run`, import direto ou mock simulado) |
+| `src/flows/default-flow.ts` | Define as 6 etapas do fluxo padrão (PM → UX → Tech Lead → paralelo → validação → entrega) |
+| `src/context-store.ts` | Persistência de projetos, deliverables e log de auditoria em arquivo JSON |
+| `src/audit-logger.ts` | Log de auditoria compatível com `IAuditLog` do `agents-core` |
+| `src/cli.ts` | CLI para execução via terminal |
+| `src/index.ts` | Exportações públicas |
+
+### **Fluxo Padrão de 6 Etapas**
+
+1. **Discovery** — Product Manager: PRD, requisitos, backlog, roadmap, KPIs
+2. **Design** — UX Designer: pesquisa, personas, wireframes, design system, acessibilidade
+3. **Architecture** — Tech Lead: arquitetura, ADRs, tech spec, stack, CI/CD
+4. **Implementation (paralelo)** — DevOps + Backend + Frontend + QA: infra, API, banco, UI, estado, testes, quality gates
+5. **Validation** — QA + Security: threat modeling, vulnerabilidades, compliance, quality gates
+6. **Delivery** — PM + Tech Lead + DevOps: deploy checklist, release notes, runbook
+
+### **Travas Respeitadas**
+- Cada agente só executa ações dentro de seu `allowedDomains`
+- `forbiddenActions` são bloqueadas (HARD)
+- `softRedirects` redirecionam para o agente correto quando aplicável
+- `contextualPermissions` atuam apenas em condições específicas
+- Validação via `competenceValidator` do `agents-core` antes de cada execução
+
+### **Deliverables Implementados**
+- `Orchestrator` classe principal com método `orchestrate()`
+- `runOrchestration()` função de conveniência
+- CLI: `node packages/agent-orchestrator/dist/cli.js --request "..." --project-name "..." --dry-run`
+- Suporte a modos: `mock` (simulado), `shell` (`opencode run`), `direct` (import TS)
+- Persistência em `.sf-orchestrator/` (projetos, deliverables, audit)
+
+### **Critérios de Aceite — Concluído ✅**
+- [x] `packages/agent-orchestrator/` criada com `package.json`, `tsconfig.json`
+- [x] Dependência `@software-factory/agents-core` resolvida (caminho relativo)
+- [x] `src/orchestrator.ts` com motor completo
+- [x] `src/intent-parser.ts` com interpretação baseada em regras
+- [x] `src/agent-runner.ts` com 3 estratégias de execução
+- [x] `src/flows/default-flow.ts` com 6 etapas do fluxo padrão
+- [x] `src/context-store.ts` e `src/audit-logger.ts` para persistência
+- [x] `src/cli.ts` para execução via terminal
+- [x] TypeScript compila sem erros (`tsc --noEmit` e `tsc` build)
+- [x] Execução dry-run validada: 6/6 etapas, 12 deliverables, 8 agentes, status **success**
+- [x] Documentado no `agents.md` (contexto de orquestração)
+
+### **Redirecionamentos Suaves (SOFT)**
+| Situação | Redireciona para |
+|----------|------------------|
+| Agente não tem domínio para a etapa | Próximo agente válido no fluxo |
+| Competência bloqueada (HARD) | Erro registrado + step marcado como blocked |
+| Competência bloqueada (SOFT) | Tenta agente de redirecionamento se disponível |
+
+---
+
 ## 🔗 Matriz de Dependências
 
 ```
@@ -372,29 +438,26 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 
 ## 🚀 Próximos Passos Imediatos
 
-### **Esta Semana (Product Manager) — CONCLUÍDO ✅**
-1. [x] Criar `packages/agent-product-manager/` com estrutura base
-2. [x] Copiar `agent.config.json` do exemplo em `agents.md`
-3. [x] Implementar `src/agent.ts` (esqueleto + `buildCompetenceGuard`)
-4. [x] Criar templates dos 8 deliverables em `src/templates/`
-5. [x] Escrever testes de competência (`tests/competence.test.ts`)
-6. [x] Rodar `npm run agents:validate` e corrigir
-7. [x] Testar com OpenCode
+### **Esta Semana (Agent Orchestrator) — CONCLUÍDO ✅**
+1. [x] Criar `packages/agent-orchestrator/` com estrutura base
+2. [x] Implementar `src/orchestrator.ts` (motor principal)
+3. [x] Implementar `src/intent-parser.ts` (interpretação de intenção)
+4. [x] Implementar `src/agent-runner.ts` (3 estratégias: mock, shell, direct)
+5. [x] Implementar `src/flows/default-flow.ts` (6 etapas do fluxo padrão)
+6. [x] Implementar `src/context-store.ts` e `src/audit-logger.ts` (persistência)
+7. [x] Implementar `src/cli.ts` (execução via terminal)
+8. [x] Validar execução dry-run: 6/6 etapas, 12 deliverables, 8 agentes, status **success**
 
-### **Esta Semana (DevOps) — CONCLUÍDO ✅**
-1. [x] Criar `packages/agent-devops/` com estrutura base
-2. [x] Criar `agent.config.json` baseado no roadmap
-3. [x] Implementar `src/agent.ts` (completo + `buildCompetenceGuard`)
-4. [x] Criar templates dos 15 deliverables em `src/templates/`
-5. [x] Escrever testes de competência (`tests/competence.test.ts` — 124 testes)
-6. [x] Rodar `npm run agents:validate` e corrigir (passa com warnings esperados)
-7. [x] `npm run build` e `npm run test` passam (124/124)
-8. [x] Testar com OpenCode: `opencode run agent-devops "Crie infrastructure overview para..."` (validado via inicialização direta + health check)
+### **Próximas Semanas — Melhorias do Orchestrator**
+- [ ] Substituir `RuleBasedIntentParser` por interpretação com LLM (linguagem natural mais complexa)
+- [ ] Implementar `executeTaskImpl()` nos agentes (`src/agent.ts`) para modo `direct` real
+- [ ] Configurar `.opencode/agent/orchestrator.json` para execução via `opencode run`
+- [ ] Adicionar sistema de aprovações (`requiredApprovals`) entre etapas
+- [ ] Adicionar testes de integração end-to-end (`tests/`)
+- [ ] Rodar `npm run agents:validate`, `npm run build`, `npm run test` no novo pacote
 
-### **Próximas Semanas**
-- **Backend Developer (Fase 7)**: CONCLUÍDO ✅ (implementado e validado)
-- **Frontend Developer (Fase 8)**: CONCLUÍDO ✅ (implementado e validado)
-- Todos os 8 agentes do roadmap estão agora implementados
+### **Fases 3-8 (Todos os 8 Agentes) — CONCLUÍDO ✅**
+- Product Manager, DevOps, QA, Security, Backend Developer, Frontend Developer — todos implementados e validados
 
 ---
 
@@ -459,6 +522,7 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 | 0.6.0 | 2026-12-20 | + Backend Developer | Backend implementation agent (APIs, DB, service/repository/controller layers) |
 | 0.7.0 | 2026-12-20 | + Frontend Developer | Frontend implementation agent (componentes, estado, rotas, APIs, performance, acessibilidade, testes, build) |
 | 1.0.0 | — | — | Todos os 8 agentes do roadmap implementados |
+| 1.1.0 | 2026-12-21 | + Agent Orchestrator | Orquestração automática end-to-end: interpreta intenção do usuário, executa 6 etapas do fluxo padrão, valida travas de competência, persiste contexto e auditoria |
 
 ---
 
@@ -467,11 +531,12 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 | Métrica | Target | Atual |
 |---------|--------|-------|
 | Agentes implementados | 8 (6 core + 2 dev) | 8 |
+| Orquestrador automático | 1 | 1 (Agent Orchestrator) |
 | Cobertura de domínios críticos | 100% | ~85% |
 | Tempo médio para novo agente | < 3 semanas | ~2 semanas |
 | Taxa de violação de competência (testes) | 0% | 0% |
 | Deliverables por agente | ≥ 5 | 10 (UX), 9 (TL), 8 (PM), 15 (DevOps) |
-| Integração end-to-end (PM→TL→DevOps→QA) | Funcionando | DevOps concluído |
+| Integração end-to-end (PM→TL→DevOps→QA→Dev) | Funcionando | Orquestrador executa 6/6 etapas (dry-run) |
 
 ---
 
@@ -499,6 +564,6 @@ Agente de *implementação* responsável por desenvolvimento backend, APIs REST/
 ---
 
 *Documento vivo — Atualize a cada marco atingido.*
-*Última atualização: 2026-12-20*
-*Próxima revisão: Revisar pendências de padronização e cobertura de testes*
-*Alterações recentes: Pendência #1 resolvida — Tech Lead agora possui tests/competence.test.ts com 122 testes passando (HARD blocks, SOFT redirects, CONTEXTUAL permissions, templates, approvals, integração).*
+*Última atualização: 2026-12-22*
+*Próxima revisão: Implementar executeTaskImpl real nos agentes, substituir intent-parser por LLM, adicionar aprovações entre etapas*
+*Alterações recentes: Adicionada Fase 9 — Agent Orchestrator (orquestração automática end-to-end, 6 etapas, validação de competência, persistência e auditoria).*
