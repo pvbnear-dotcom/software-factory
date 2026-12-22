@@ -59,6 +59,9 @@ coverage/
 # Orchestrator runtime data
 .sf-orchestrator/
 
+# Exception: orchestration script (entry point for Opencode agent)
+!scripts/orchestrate.js
+
 # Package manager
 package-lock.json
 yarn.lock
