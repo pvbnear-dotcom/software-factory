@@ -21,4 +21,6 @@ export { BaseFlow } from "./flows/base-flow";
 export { IAgentRunner, createAgentRunner, ShellAgentRunner, DirectAgentRunner, MockAgentRunner } from "./agent-runner";
 export { ProjectStore, resultToAuditEntry } from "./context-store";
 export { FileAuditLogger } from "./audit-logger";
-export { RuleBasedIntentParser, createOrchestrationRequest } from "./intent-parser";
+export { RuleBasedIntentParser, LLMIntentParser, createOrchestrationRequest } from "./intent-parser";
+export type { IntentAnalysis, LLMIntentAnalysis } from "./intent-parser";
+export { ILLMClient, LLMClientOptions, LLMMessage, AnthropicLLMClient, OpenAILLMClient, createLLMClient } from "./llm-client";

@@ -449,9 +449,9 @@ Automatizar a orquestração end-to-end: do pedido do usuário até a entrega, a
 8. [x] Validar execução dry-run: 6/6 etapas, 12 deliverables, 8 agentes, status **success**
 
 ### **Próximas Semanas — Melhorias do Orchestrator**
-- [ ] Substituir `RuleBasedIntentParser` por interpretação com LLM (linguagem natural mais complexa)
-- [ ] Implementar `executeTaskImpl()` nos agentes (`src/agent.ts`) para modo `direct` real
-- [ ] Configurar `.opencode/agent/orchestrator.json` para execução via `opencode run`
+- [x] Substituir `RuleBasedIntentParser` por interpretação com LLM (linguagem natural mais complexa) — Implementado em `LLMIntentParser` com fallback para regras
+- [x] Implementar `executeTaskImpl()` nos agentes (`src/agent.ts`) para modo `direct` real — Já implementado em todos os 8 agentes
+- [x] Configurar `.opencode/agent/orchestrator.json` para execução via `opencode run` — Arquivo já existe em `.opencode/agent/orchestrator.json`
 - [ ] Adicionar sistema de aprovações (`requiredApprovals`) entre etapas
 - [ ] Adicionar testes de integração end-to-end (`tests/`)
 - [ ] Rodar `npm run agents:validate`, `npm run build`, `npm run test` no novo pacote

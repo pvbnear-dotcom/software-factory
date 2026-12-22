@@ -329,6 +329,12 @@ export class RuleBasedIntentParser {
 }
 
 /**
+ * Exporta o parser baseado em LLM para uso pelo orchestrator.
+ * Reexportado de ./llm-intent-parser para manter a API pública estável.
+ */
+export { LLMIntentParser, LLMIntentAnalysis } from "./llm-intent-parser";
+
+/**
  * Função de conveniência para criar um OrchestrationRequest a partir de um texto livre
  */
 export function createOrchestrationRequest(

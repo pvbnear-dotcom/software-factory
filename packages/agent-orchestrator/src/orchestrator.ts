@@ -31,7 +31,10 @@ import {
   OrchestratorConfig,
 } from "./types";
 import { DefaultFlow } from "./flows/default-flow";
-import { RuleBasedIntentParser } from "./intent-parser";
+import {
+  IntentAnalysis,
+  LLMIntentParser,
+} from "./intent-parser";
 import { IAgentRunner, createAgentRunner } from "./agent-runner";
 import { ProjectStore, resultToAuditEntry } from "./context-store";
 import { FileAuditLogger } from "./audit-logger";
@@ -77,9 +80,9 @@ export class Orchestrator {
   async orchestrate(request: OrchestrationRequest): Promise<OrchestrationSummary> {
     const totalStart = Date.now();
 
-    // 1. Interpreta a intenção do usuário
-    const parser = new RuleBasedIntentParser(request.userRequest);
-    const intent = parser.analyze();
+    // 1. Interpreta a intenção do usuário (LLM com fallback para regras)
+    const parser = new LLMIntentParser(request.userRequest);
+    const intent = await parser.analyze();
 
     // 2. Cria o projeto de orquestração
     const project = this.createOrchestrationProject(request, intent);
@@ -196,7 +199,7 @@ export class Orchestrator {
 
   private createOrchestrationProject(
     request: OrchestrationRequest,
-    intent: ReturnType<RuleBasedIntentParser["analyze"]>
+    intent: IntentAnalysis
   ): OrchestrationProject {
     const id = crypto.randomUUID?.() ?? `orch-${Date.now()}`;
     const now = new Date().toISOString();
